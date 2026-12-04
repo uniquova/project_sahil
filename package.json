@@ -1,0 +1,9 @@
+{
+  "name": "carlington-mirror",
+  "version": "1.0.0",
+  "description": "Exact local mirror of carlington.in",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
