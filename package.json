@@ -1,9 +1,23 @@
 {
-  "name": "carlington-mirror",
+  "name": "carlington-nextjs-shopify",
   "version": "1.0.0",
-  "description": "Exact local mirror of carlington.in",
-  "main": "server.js",
+  "private": true,
+  "description": "Carlington storefront converted to Next.js App Router with Shopify Storefront & Admin API integration endpoints",
   "scripts": {
-    "start": "node server.js"
+    "dev": "next dev -p 3000",
+    "build": "next build",
+    "start": "next start -p 3000 -H 127.0.0.1",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "next": "^15.1.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.7.0"
   }
 }

@@ -1,4 +1,9 @@
 node_modules/
+.next/
+out/
+.env.local
 data/.carts.json
+data/.warranties.json
 .DS_Store
 Thumbs.db
+tsconfig.tsbuildinfo

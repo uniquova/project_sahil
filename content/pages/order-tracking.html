@@ -1,0 +1,2624 @@
+<!doctype html>
+
+<html class="no-js" lang="en" dir="ltr">
+  <head>
+
+<!-- Gokwik theme code start -->
+<link rel="dns-prefetch" href="https://pdp.gokwik.co/">
+<link rel="dns-prefetch" href="https://api.gokwik.co">
+
+
+ <script>
+   window.gaTag = {ga4: ""}
+   window.merchantInfo  = {
+           mid: "19jjo6aa9fkf",
+           environment: "production",
+           type: "merchantInfo",
+         storeId: "74987405623",
+         fbpixel: "724655117010738",
+           snapchatPixels: "",
+         }
+   var productFormSelector = '';
+   var cart = {"note":null,"attributes":{},"original_total_price":0,"total_price":0,"total_discount":0,"total_weight":0.0,"item_count":0,"items":[],"requires_shipping":false,"currency":"INR","items_subtotal_price":0,"cart_level_discount_applications":[],"checkout_charge_amount":0}
+   var templateName = 'page'
+ </script>
+ 
+ 
+<script>
+   if (gaTag.ga4 && gaTag.ga4 !== 'undefined' &&  gaTag.ga4  !== '') {
+       const script = document.createElement('script');
+       script.src = "https://www.googletagmanager.com/gtag/js?id="+ window.gaTag.ga4;
+       script.defer = true;
+       document.head.appendChild(script);
+       window.dataLayer = window.dataLayer || [];
+       function gtag(){dataLayer.push(arguments);}
+       gtag('js', new Date());
+       gtag('config', window.gaTag.ga4 ,{ 'groups': 'GA4' });
+   }
+ </script>
+ <script>
+   window.addEventListener('gokwikLoaded', e => {
+   var buyNowButton = document.getElementById('gokwik-buy-now');
+if (buyNowButton) {
+   buyNowButton.disabled = false;
+   buyNowButton.classList.remove('disabled');
+}
+     var gokwikCheckoutButtons = document.querySelectorAll('.gokwik-checkout button');
+gokwikCheckoutButtons.forEach(function(button) {
+   button.disabled = false;
+   button.classList.remove('disabled');
+});
+   const targetElement = document.querySelector("body");
+     function debounce(func, delay) {
+       let timeoutId;
+       return function () {
+         const context = this;
+         const args = arguments;
+         clearTimeout(timeoutId);
+         timeoutId = setTimeout(function () {
+           func.apply(context, args);
+         }, delay);
+       };
+     }
+     const observer = new MutationObserver(() => {
+      const addToCartButton = document.querySelector("button[type='submit']");
+const gokwikBuyNowButton = document.getElementById('gokwik-buy-now');
+if (addToCartButton && addToCartButton.disabled) {
+   gokwikBuyNowButton?.setAttribute('disabled', 'disabled');
+} else {
+   gokwikBuyNowButton?.removeAttribute('disabled');
+}
+       debouncedMyTimer();
+     });
+     const debouncedMyTimer = debounce(() => {
+       observer.disconnect();
+       //Do Not Touch this function
+       var gokwikCheckoutButtons = document.querySelectorAll('.gokwik-checkout button');
+gokwikCheckoutButtons.forEach(function(button) {
+   button.disabled = false;
+   button.classList.remove('disabled');
+});
+       observer.observe(targetElement, { childList: true, subtree: true });
+     }, 700);
+     const config = { childList: true, subtree: true };
+     observer.observe(targetElement, config);
+   });
+ </script>
+
+<style>
+ 
+ .gokwik-checkout {
+   width: 100%;
+   display: flex;
+   justify-content: center;
+   flex-direction: column;
+   align-items: end;
+   margin-bottom: 10px;
+ }
+ .gokwik-checkout button {
+   max-width:100%;
+   width: 100%;
+   border: none;
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   background: #151515;
+   position: relative;
+   cursor: pointer;
+   padding: 5px 10px;
+   height:59.98px;
+ }
+ #gokwik-buy-now.disabled, .gokwik-disabled{
+   opacity:0.5;
+   cursor: not-allowed;
+   }
+   .gokwik-checkout button:focus {
+   outline: none;
+ }
+ .gokwik-checkout button > span {
+    display: flex;
+   align-items: center;
+   justify-content: center;
+ }
+ .gokwik-checkout button > span.btn-text {
+   display: flex;
+   flex-direction: column;
+   color: #ffffff;
+   align-items: center;
+ }
+ .gokwik-checkout button > span.btn-text > span:last-child {
+   padding-top: 2px;
+     font-size: 10px;
+     line-height: 10px;
+     text-transform: initial;
+ }
+ .gokwik-checkout button > span.btn-text > span:first-child {
+    font-size: 15px;
+ }
+ .gokwik-checkout button > span.pay-opt-icon img:first-child {
+   margin-right: 10px;
+   margin-left: 10px;
+   height:18px;
+ }
+ .gokwik-checkout button > span.pay-opt-icon img:last-child {
+   height:15px;
+ }
+ /*   Additional */
+ .gokwik-checkout button.disabled{
+   opacity:0.5;
+   cursor: not-allowed;
+   }
+ 
+     #gokwik-buy-now:disabled{
+    cursor: not-allowed;
+    opacity:0.5;
+ }
+
+ .quick-buy-drawer .gokwik-checkout button {
+  height: 46.4px;
+}
+
+.product-card .shopify-payment-button {
+  display: none !important;
+}
+
+@media screen and (max-width: 699px) {
+  #gokwik-buy-now {
+    height: 54.4px !important;
+    font-size: 14px !important;
+  }
+  .gokwik-checkout button {
+    height: 54.4px !important;
+  }
+  .gokwik-checkout button > span.btn-text > span:first-child {
+    font-size: 14px !important;
+ }
+}
+
+ 
+ 
+ 
+ /* Loader CSS */
+   #btn-loader{
+     display: none;
+     position: absolute;
+     top: 0;
+     bottom: 0;
+     left: 0;
+     right: 0;
+     justify-content: center;
+     align-items: center;
+     background:#151515;
+     border-radius:50px;
+   }
+ .cir-loader,
+ .cir-loader:after {
+   border-radius: 50%;
+   width: 35px;
+   height: 35px;
+ }
+ .cir-loader {
+   margin: 6px auto;
+   font-size: 10px;
+   position: relative;
+   text-indent: -9999em;
+   border-top: 0.5em solid rgba(255, 255, 255, 0.2);
+   border-right: 0.5em solid rgba(255, 255, 255, 0.2);
+   border-bottom: 0.5em solid rgba(255, 255, 255, 0.2);
+   border-left: 0.5em solid #FFFFFF;
+   -webkit-transform: translateZ(0);
+   -ms-transform: translateZ(0);
+   transform: translateZ(0);
+   -webkit-animation: load8 1.1s infinite linear;
+   animation: load8 1.1s infinite linear;
+ }
+ @-webkit-keyframes load8 {
+   0% {
+     -webkit-transform: rotate(0deg);
+     transform: rotate(0deg);
+   }
+   100% {
+     -webkit-transform: rotate(360deg);
+     transform: rotate(360deg);
+   }
+ }
+ @keyframes load8 {
+   0% {
+     -webkit-transform: rotate(0deg);
+     transform: rotate(0deg);
+   }
+   100% {
+     -webkit-transform: rotate(360deg);
+     transform: rotate(360deg);
+   }
+ }
+</style>
+
+
+
+<!-- Gokwik theme code End -->
+    <meta name="google-site-verification" content="ke87QbNXKJ5PvdrU_UUeTnIyv4wWm9qBBFCFgHUsQxI" />
+<!-- Google tag (gtag.js) -->
+
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'AW-11250923397');
+</script>
+<script>
+    gtag('event', 'page_view', {
+      'send_to': 'AW-11250923397',
+      'value': ,
+      'items': [{
+        'id': '',
+        'google_business_vertical': 'retail'
+      }]
+    });
+  </script>
+<!-- Google Analytics -->
+
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-00TZ3KHX8K');
+</script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, height=device-height, minimum-scale=1.0, maximum-scale=1.0">
+    <meta name="theme-color" content="#1a1a1a">
+
+    <title>Track Your Order | Carlington</title><meta name="description" content="Track your Carlington watch or jewellery order. Enter your Order ID or AWB number for real-time delivery updates."><link rel="canonical" href="/pages/order-tracking"><link rel="shortcut icon" href="/cdn/shop/files/Carlington_logo1_new_black.png?v=1694769935&width=96">
+      <link rel="apple-touch-icon" href="/cdn/shop/files/Carlington_logo1_new_black.png?v=1694769935&width=180"><link rel="preconnect" href="https://cdn.shopify.com">
+    <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
+    <link rel="dns-prefetch" href="https://productreviews.shopifycdn.com"><link rel="preload" href="/cdn/fonts/barlow/barlow_n7.691d1d11f150e857dcbc1c10ef03d825bc378d81.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/cdn/fonts/barlow/barlow_n5.a193a1990790eba0cc5cca569d23799830e90f07.woff2" as="font" type="font/woff2" crossorigin><meta property="og:type" content="website">
+  <meta property="og:title" content="Track Your Order | Carlington"><meta property="og:image" content="/cdn/shop/files/Logo.jpg?v=1736493332&width=2048">
+  <meta property="og:image:secure_url" content="/cdn/shop/files/Logo.jpg?v=1736493332&width=2048">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="791"><meta property="og:description" content="Track your Carlington watch or jewellery order. Enter your Order ID or AWB number for real-time delivery updates."><meta property="og:url" content="https://www.carlington.in/pages/order-tracking">
+<meta property="og:site_name" content="Carlington India"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Track Your Order | Carlington">
+  <meta name="twitter:description" content="Track your Carlington watch or jewellery order. Enter your Order ID or AWB number for real-time delivery updates."><meta name="twitter:image" content="/cdn/shop/files/Logo.jpg?crop=center&height=1200&v=1736493332&width=1200">
+  <meta name="twitter:image:alt" content="">
+
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+  "itemListElement": [{
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://www.carlington.in"
+    },{
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Order Tracking",
+          "item": "https://www.carlington.in/pages/order-tracking"
+        }]
+  }
+  </script>
+
+<style>/* Typography (heading) */
+  @font-face {
+  font-family: Barlow;
+  font-weight: 700;
+  font-style: normal;
+  font-display: fallback;
+  src: url("/cdn/fonts/barlow/barlow_n7.691d1d11f150e857dcbc1c10ef03d825bc378d81.woff2") format("woff2"),
+       url("/cdn/fonts/barlow/barlow_n7.4fdbb1cb7da0e2c2f88492243ffa2b4f91924840.woff") format("woff");
+}
+
+@font-face {
+  font-family: Barlow;
+  font-weight: 700;
+  font-style: italic;
+  font-display: fallback;
+  src: url("/cdn/fonts/barlow/barlow_i7.50e19d6cc2ba5146fa437a5a7443c76d5d730103.woff2") format("woff2"),
+       url("/cdn/fonts/barlow/barlow_i7.47e9f98f1b094d912e6fd631cc3fe93d9f40964f.woff") format("woff");
+}
+
+/* Typography (body) */
+  @font-face {
+  font-family: Barlow;
+  font-weight: 500;
+  font-style: normal;
+  font-display: fallback;
+  src: url("/cdn/fonts/barlow/barlow_n5.a193a1990790eba0cc5cca569d23799830e90f07.woff2") format("woff2"),
+       url("/cdn/fonts/barlow/barlow_n5.ae31c82169b1dc0715609b8cc6a610b917808358.woff") format("woff");
+}
+
+@font-face {
+  font-family: Barlow;
+  font-weight: 500;
+  font-style: italic;
+  font-display: fallback;
+  src: url("/cdn/fonts/barlow/barlow_i5.714d58286997b65cd479af615cfa9bb0a117a573.woff2") format("woff2"),
+       url("/cdn/fonts/barlow/barlow_i5.0120f77e6447d3b5df4bbec8ad8c2d029d87fb21.woff") format("woff");
+}
+
+@font-face {
+  font-family: Barlow;
+  font-weight: 700;
+  font-style: normal;
+  font-display: fallback;
+  src: url("/cdn/fonts/barlow/barlow_n7.691d1d11f150e857dcbc1c10ef03d825bc378d81.woff2") format("woff2"),
+       url("/cdn/fonts/barlow/barlow_n7.4fdbb1cb7da0e2c2f88492243ffa2b4f91924840.woff") format("woff");
+}
+
+@font-face {
+  font-family: Barlow;
+  font-weight: 700;
+  font-style: italic;
+  font-display: fallback;
+  src: url("/cdn/fonts/barlow/barlow_i7.50e19d6cc2ba5146fa437a5a7443c76d5d730103.woff2") format("woff2"),
+       url("/cdn/fonts/barlow/barlow_i7.47e9f98f1b094d912e6fd631cc3fe93d9f40964f.woff") format("woff");
+}
+
+:root {
+    /**
+     * ---------------------------------------------------------------------
+     * SPACING VARIABLES
+     *
+     * We are using a spacing inspired from frameworks like Tailwind CSS.
+     * ---------------------------------------------------------------------
+     */
+    --spacing-0-5: 0.125rem; /* 2px */
+    --spacing-1: 0.25rem; /* 4px */
+    --spacing-1-5: 0.375rem; /* 6px */
+    --spacing-2: 0.5rem; /* 8px */
+    --spacing-2-5: 0.625rem; /* 10px */
+    --spacing-3: 0.75rem; /* 12px */
+    --spacing-3-5: 0.875rem; /* 14px */
+    --spacing-4: 1rem; /* 16px */
+    --spacing-4-5: 1.125rem; /* 18px */
+    --spacing-5: 1.25rem; /* 20px */
+    --spacing-5-5: 1.375rem; /* 22px */
+    --spacing-6: 1.5rem; /* 24px */
+    --spacing-6-5: 1.625rem; /* 26px */
+    --spacing-7: 1.75rem; /* 28px */
+    --spacing-7-5: 1.875rem; /* 30px */
+    --spacing-8: 2rem; /* 32px */
+    --spacing-8-5: 2.125rem; /* 34px */
+    --spacing-9: 2.25rem; /* 36px */
+    --spacing-9-5: 2.375rem; /* 38px */
+    --spacing-10: 2.5rem; /* 40px */
+    --spacing-11: 2.75rem; /* 44px */
+    --spacing-12: 3rem; /* 48px */
+    --spacing-14: 3.5rem; /* 56px */
+    --spacing-16: 4rem; /* 64px */
+    --spacing-18: 4.5rem; /* 72px */
+    --spacing-20: 5rem; /* 80px */
+    --spacing-24: 6rem; /* 96px */
+    --spacing-28: 7rem; /* 112px */
+    --spacing-32: 8rem; /* 128px */
+    --spacing-36: 9rem; /* 144px */
+    --spacing-40: 10rem; /* 160px */
+    --spacing-44: 11rem; /* 176px */
+    --spacing-48: 12rem; /* 192px */
+    --spacing-52: 13rem; /* 208px */
+    --spacing-56: 14rem; /* 224px */
+    --spacing-60: 15rem; /* 240px */
+    --spacing-64: 16rem; /* 256px */
+    --spacing-72: 18rem; /* 288px */
+    --spacing-80: 20rem; /* 320px */
+    --spacing-96: 24rem; /* 384px */
+
+    /* Container */
+    --container-max-width: 1600px;
+    --container-narrow-max-width: 1350px;
+    --container-gutter: var(--spacing-5);
+    --section-outer-spacing-block: var(--spacing-8);
+    --section-inner-max-spacing-block: var(--spacing-8);
+    --section-inner-spacing-inline: var(--container-gutter);
+    --section-stack-spacing-block: var(--spacing-8);
+
+    /* Grid gutter */
+    --grid-gutter: var(--spacing-5);
+
+    /* Product list settings */
+    --product-list-row-gap: var(--spacing-8);
+    --product-list-column-gap: var(--grid-gutter);
+
+    /* Form settings */
+    --input-gap: var(--spacing-2);
+    --input-height: 2.625rem;
+    --input-padding-inline: var(--spacing-4);
+
+    /* Other sizes */
+    --sticky-area-height: calc(var(--sticky-announcement-bar-enabled, 0) * var(--announcement-bar-height, 0px) + var(--sticky-header-enabled, 0) * var(--header-height, 0px));
+
+    /* RTL support */
+    --transform-logical-flip: 1;
+    --transform-origin-start: left;
+    --transform-origin-end: right;
+
+    /**
+     * ---------------------------------------------------------------------
+     * TYPOGRAPHY
+     * ---------------------------------------------------------------------
+     */
+
+    /* Font properties */
+    --heading-font-family: Barlow, sans-serif;
+    --heading-font-weight: 700;
+    --heading-font-style: normal;
+    --heading-text-transform: normal;
+    --heading-letter-spacing: -0.02em;
+    --text-font-family: Barlow, sans-serif;
+    --text-font-weight: 500;
+    --text-font-style: normal;
+    --text-letter-spacing: 0.0em;
+
+    /* Font sizes */
+    --text-h0: 3rem;
+    --text-h1: 2.5rem;
+    --text-h2: 2rem;
+    --text-h3: 1.5rem;
+    --text-h4: 1.375rem;
+    --text-h5: 1.125rem;
+    --text-h6: 1rem;
+    --text-xs: 0.6875rem;
+    --text-sm: 0.75rem;
+    --text-base: 0.875rem;
+    --text-lg: 1.125rem;
+
+    /**
+     * ---------------------------------------------------------------------
+     * COLORS
+     * ---------------------------------------------------------------------
+     */
+
+    /* Color settings */--accent: 21 21 21;
+    --text-primary: 26 26 26;
+    --background-primary: 255 255 255;
+    --dialog-background: 255 255 255;
+    --border-color: var(--text-color, var(--text-primary)) / 0.12;
+
+    /* Button colors */
+    --button-background-primary: 21 21 21;
+    --button-text-primary: 255 255 255;
+    --button-background-secondary: 21 21 21;
+    --button-text-secondary: 255 255 255;
+
+    /* Status colors */
+    --success-background: 224 244 232;
+    --success-text: 0 163 65;
+    --warning-background: 255 246 233;
+    --warning-text: 255 183 74;
+    --error-background: 254 231 231;
+    --error-text: 248 58 58;
+
+    /* Product colors */
+    --on-sale-text: 21 21 21;
+    --on-sale-badge-background: 21 21 21;
+    --on-sale-badge-text: 255 255 255;
+    --sold-out-badge-background: 0 0 0;
+    --sold-out-badge-text: 255 255 255;
+    --primary-badge-background: 21 21 21;
+    --primary-badge-text: 255 255 255;
+    --star-color: 255 183 74;
+    --product-card-background: 255 255 255;
+    --product-card-text: 26 26 26;
+
+    /* Header colors */
+    --header-background: 26 26 26;
+    --header-text: 240 240 240;
+
+    /* Footer colors */
+    --footer-background: 255 255 255;
+    --footer-text: 26 26 26;
+
+    /* Rounded variables (used for border radius) */
+    --rounded-xs: 0.25rem;
+    --rounded-sm: 0.375rem;
+    --rounded: 0.75rem;
+    --rounded-lg: 1.5rem;
+    --rounded-full: 9999px;
+
+    --rounded-button: 3.75rem;
+    --rounded-input: 0.5rem;
+
+    /* Box shadow */
+    --shadow-sm: 0 2px 8px rgb(var(--text-primary) / 0.1);
+    --shadow: 0 5px 15px rgb(var(--text-primary) / 0.1);
+    --shadow-md: 0 5px 30px rgb(var(--text-primary) / 0.1);
+    --shadow-block: 0px 18px 50px rgb(var(--text-primary) / 0.1);
+
+    /**
+     * ---------------------------------------------------------------------
+     * OTHER
+     * ---------------------------------------------------------------------
+     */
+
+    --cursor-close-svg-url: url(/cdn/shop/t/46/assets/cursor-close.svg?v=147174565022153725511796274812);
+    --cursor-zoom-in-svg-url: url(/cdn/shop/t/46/assets/cursor-zoom-in.svg?v=154953035094101115921796274812);
+    --cursor-zoom-out-svg-url: url(/cdn/shop/t/46/assets/cursor-zoom-out.svg?v=16155520337305705181796274812);
+    --checkmark-svg-url: url(/cdn/shop/t/46/assets/checkmark.svg?v=77552481021870063511796274812);
+  }
+
+  [dir="rtl"]:root {
+    /* RTL support */
+    --transform-logical-flip: -1;
+    --transform-origin-start: right;
+    --transform-origin-end: left;
+  }
+
+  @media screen and (min-width: 700px) {
+    :root {
+      /* Typography (font size) */
+      --text-h0: 4rem;
+      --text-h1: 3rem;
+      --text-h2: 2.5rem;
+      --text-h3: 2rem;
+      --text-h4: 1.625rem;
+      --text-h5: 1.25rem;
+      --text-h6: 1.125rem;
+
+      --text-xs: 0.75rem;
+      --text-sm: 0.875rem;
+      --text-base: 1.0rem;
+      --text-lg: 1.25rem;
+
+      /* Spacing */
+      --container-gutter: 2rem;
+      --section-outer-spacing-block: var(--spacing-12);
+      --section-inner-max-spacing-block: var(--spacing-10);
+      --section-inner-spacing-inline: var(--spacing-12);
+      --section-stack-spacing-block: var(--spacing-10);
+
+      /* Grid gutter */
+      --grid-gutter: var(--spacing-6);
+
+      /* Product list settings */
+      --product-list-row-gap: var(--spacing-12);
+
+      /* Form settings */
+      --input-gap: 1rem;
+      --input-height: 3.125rem;
+      --input-padding-inline: var(--spacing-5);
+    }
+  }
+
+  @media screen and (min-width: 1000px) {
+    :root {
+      /* Spacing settings */
+      --container-gutter: var(--spacing-12);
+      --section-outer-spacing-block: var(--spacing-14);
+      --section-inner-max-spacing-block: var(--spacing-12);
+      --section-inner-spacing-inline: var(--spacing-16);
+      --section-stack-spacing-block: var(--spacing-10);
+    }
+  }
+
+  @media screen and (min-width: 1150px) {
+    :root {
+      /* Spacing settings */
+      --container-gutter: var(--spacing-12);
+      --section-outer-spacing-block: var(--spacing-14);
+      --section-inner-max-spacing-block: var(--spacing-12);
+      --section-inner-spacing-inline: var(--spacing-16);
+      --section-stack-spacing-block: var(--spacing-12);
+    }
+  }
+
+  @media screen and (min-width: 1400px) {
+    :root {
+      /* Typography (font size) */
+      --text-h0: 5rem;
+      --text-h1: 3.75rem;
+      --text-h2: 3rem;
+      --text-h3: 2.25rem;
+      --text-h4: 2rem;
+      --text-h5: 1.5rem;
+      --text-h6: 1.25rem;
+
+      --section-outer-spacing-block: var(--spacing-16);
+      --section-inner-max-spacing-block: var(--spacing-14);
+      --section-inner-spacing-inline: var(--spacing-18);
+    }
+  }
+
+  @media screen and (min-width: 1600px) {
+    :root {
+      --section-outer-spacing-block: var(--spacing-16);
+      --section-inner-max-spacing-block: var(--spacing-16);
+      --section-inner-spacing-inline: var(--spacing-20);
+    }
+  }
+
+  /**
+   * ---------------------------------------------------------------------
+   * LIQUID DEPENDANT CSS
+   *
+   * Our main CSS is Liquid free, but some very specific features depend on
+   * theme settings, so we have them here
+   * ---------------------------------------------------------------------
+   */@media screen and (pointer: fine) {
+        .button:not([disabled]):hover, .btn:not([disabled]):hover, .shopify-payment-button__button--unbranded:not([disabled]):hover {
+          --button-background-opacity: 0.85;
+        }
+
+        .button--subdued:not([disabled]):hover {
+          --button-background: var(--text-color) / .05 !important;
+        }
+      }</style><style>
+        #main .shopify-section--product-recommendations,
+        #main .shopify-section--featured-collection {
+          --button-background-primary: 255 187 0;
+          --button-text-primary: 8 8 8;
+          --button-background-secondary: 240 196 23;
+          --button-text-secondary: 26 26 26;
+          --on-sale-text: 248 58 58;
+          --on-sale-badge-background: 248 58 58;
+          --on-sale-badge-text: 255 255 255;
+          --primary-badge-background: 128 60 238;
+          --primary-badge-text: 255 255 255;
+        }
+      </style><script>
+  document.documentElement.classList.replace('no-js', 'js');
+
+  // This allows to expose several variables to the global scope, to be used in scripts
+  window.themeVariables = {
+    settings: {
+      showPageTransition: false,
+      headingApparition: "none",
+      pageType: "page",
+      moneyFormat: "₹ {{amount}}",
+      moneyWithCurrencyFormat: "₹{{amount}}",
+      currencyCodeEnabled: false,
+      cartType: "drawer",
+      showDiscount: true,
+      discountMode: "saving"
+    },
+
+    strings: {
+      accessibilityClose: "Close",
+      accessibilityNext: "Next",
+      accessibilityPrevious: "Previous",
+      addToCartButton: "Add to Cart",
+      soldOutButton: "Sold out",
+      preOrderButton: "Pre-order",
+      unavailableButton: "Unavailable",
+      closeGallery: "Close gallery",
+      zoomGallery: "Zoom",
+      errorGallery: "Image cannot be loaded",
+      soldOutBadge: "Sold out",
+      discountBadge: "Save @@",
+      sku: "SKU:",
+      searchNoResults: "No results could be found.",
+      addOrderNote: "Add order note",
+      editOrderNote: "Edit order note",
+      shippingEstimatorNoResults: "Sorry, we do not ship to your address.",
+      shippingEstimatorOneResult: "There is one shipping rate for your address:",
+      shippingEstimatorMultipleResults: "There are several shipping rates for your address:",
+      shippingEstimatorError: "One or more error occurred while retrieving shipping rates:"
+    },
+
+    breakpoints: {
+      'sm': 'screen and (min-width: 700px)',
+      'md': 'screen and (min-width: 1000px)',
+      'lg': 'screen and (min-width: 1150px)',
+      'xl': 'screen and (min-width: 1400px)',
+
+      'sm-max': 'screen and (max-width: 699px)',
+      'md-max': 'screen and (max-width: 999px)',
+      'lg-max': 'screen and (max-width: 1149px)',
+      'xl-max': 'screen and (max-width: 1399px)'
+    }
+  };// For detecting native share
+  document.documentElement.classList.add(`native-share--${navigator.share ? 'enabled' : 'disabled'}`);</script><script type="module" src="/cdn/shop/t/46/assets/vendor.min.js?v=19330323356122838161796274812"></script>
+    <script type="module" src="/cdn/shop/t/46/assets/theme.js?v=152913263510756854921796279850"></script>
+    <script type="module" src="/cdn/shop/t/46/assets/sections.js?v=96018216041193302311796279850"></script>
+
+    <script>window.performance && window.performance.mark && window.performance.mark('shopify.content_for_header.start');</script><meta name="robots" content="noindex,nofollow">
+<meta name="google-site-verification" content="ke87QbNXKJ5PvdrU_UUeTnIyv4wWm9qBBFCFgHUsQxI">
+<meta id="shopify-digital-wallet" name="shopify-digital-wallet" content="/74987405623/digital_wallets/dialog">
+<link rel="ucp" href="/.well-known/ucp" version="2026-08-25">
+<script id="shopify-features" type="application/json">{"accessToken":"fa6b8cbf127277d05f91febf41f07759","betas":["rich-media-storefront-analytics"],"domain":"www.carlington.in","predictiveSearch":true,"shopId":74987405623,"locale":"en"}</script>
+<script>var Shopify = Shopify || {};
+Shopify.shop = "carlington-india.myshopify.com";
+Shopify.locale = "en";
+Shopify.currency = {"active":"INR","rate":"1.0"};
+Shopify.country = "IN";
+Shopify.theme = {"name":"Live Theme_3rd Dec 2026_v1.0","id":192667877687,"schema_name":"Impact","schema_version":"4.2.0","theme_store_id":null,"role":"main"};
+Shopify.theme.handle = "null";
+Shopify.theme.style = {"id":null,"handle":null};
+Shopify.cdnHost = "www.carlington.in/cdn";
+Shopify.routes = Shopify.routes || {};
+Shopify.routes.root = "/";
+Shopify.shopJsCdnBaseUrl = "https://cdn.shopify.com/shopifycloud/shop-js";
+Shopify.SignInWithShop = Shopify.SignInWithShop || {};
+Shopify.SignInWithShop.User = Shopify.SignInWithShop.User || {};
+Shopify.SignInWithShop.User.recognized = false;</script>
+<script type="module">!function(o){(o.Shopify=o.Shopify||{}).modules=!0}(window);</script>
+<script>!function(o){function n(){var o=[];function n(){o.push(Array.prototype.slice.apply(arguments))}return n.q=o,n}var t=o.Shopify=o.Shopify||{};t.loadFeatures=n(),t.autoloadFeatures=n()}(window);</script>
+<script>
+  window.Shopify = window.Shopify || {};
+  window.Shopify.SignInWithShop = window.Shopify.SignInWithShop || {};
+  window.Shopify.SignInWithShop.assetMetrics = { sampleRate: 0.25 };
+  window.Shopify.SignInWithShop.eligible = true;
+</script>
+<script id="shop-js-analytics" type="application/json">{"pageType":"page"}</script>
+
+
+<script>
+  window.Shopify = window.Shopify || {};
+  if (!window.Shopify.featureAssets) window.Shopify.featureAssets = {};
+  window.Shopify.featureAssets['shop-js'] = {"avatar":["modules/v2/loader.avatar.en.esm.js"],"checkout-modal":["modules/v2/loader.checkout-modal.en.esm.js"],"init-customer-accounts-sign-up":["modules/v2/loader.init-customer-accounts-sign-up.en.esm.js"],"init-customer-accounts":["modules/v2/loader.init-customer-accounts.en.esm.js"],"init-fed-cm":["modules/v2/loader.init-fed-cm.en.esm.js"],"init-shop-cart-sync":["modules/v2/loader.init-shop-cart-sync.en.esm.js"],"init-shop-email-lookup-coordinator":["modules/v2/loader.init-shop-email-lookup-coordinator.en.esm.js"],"init-shop-user-recognition":["modules/v2/loader.init-shop-user-recognition.en.esm.js"],"init-windoid":["modules/v2/loader.init-windoid.en.esm.js"],"lead-capture":["modules/v2/loader.lead-capture.en.esm.js"],"listener":["modules/v2/loader.listener.en.esm.js"],"pay-button":["modules/v2/loader.pay-button.en.esm.js"],"payment-terms":["modules/v2/loader.payment-terms.en.esm.js"],"shop-button":["modules/v2/loader.shop-button.en.esm.js"],"shop-cart-sync":["modules/v2/loader.shop-cart-sync.en.esm.js"],"shop-cash-offers":["modules/v2/loader.shop-cash-offers.en.esm.js"],"shop-follow-button":["modules/v2/loader.shop-follow-button.en.esm.js"],"shop-login-button":["modules/v2/loader.shop-login-button.en.esm.js"],"shop-login":["modules/v2/loader.shop-login.en.esm.js"],"shop-toast-manager":["modules/v2/loader.shop-toast-manager.en.esm.js"],"shop-user-recognition":["modules/v2/loader.shop-user-recognition.en.esm.js"]};
+</script>
+<script>(function() {
+  var isLoaded = false;
+  function asyncLoad() {
+    if (isLoaded) return;
+    isLoaded = true;
+    var urls = ["/cdn/widgets/whatsapp-widget.js"];
+    for (var i = 0; i < urls.length; i++) {
+      var s = document.createElement('script');
+      s.type = 'text/javascript';
+      s.async = true;
+      s.src = urls[i];
+      var x = document.getElementsByTagName('script')[0];
+      x.parentNode.insertBefore(s, x);
+    }
+  };
+  if(window.attachEvent) {
+    window.attachEvent('onload', asyncLoad);
+  } else {
+    window.addEventListener('load', asyncLoad, false);
+  }
+})();</script>
+<script id="__st">var __st={"a":74987405623,"offset":19800,"reqid":"bbdb9cee-3c70-40e9-aa3f-146026fc3081-1796381608","pageurl":"www.carlington.in\/pages\/order-tracking","s":"pages-166408192311","u":"46e3721b84c6","p":"page","rtyp":"page","rid":166408192311};</script>
+<script>window.ShopifyPaypalV4VisibilityTracking = true;</script>
+<script id="captcha-bootstrap">!function(){'use strict';const t='contact',e='account',n='new_comment',o=[[t,t],['blogs',n],['comments',n],[t,'customer']],c=[[e,'customer_login'],[e,'guest_login'],[e,'recover_customer_password'],[e,'create_customer']],r=t=>t.map((([t,e])=>`form[action*='/${t}']:not([data-nocaptcha='true']) input[name='form_type'][value='${e}']`)).join(','),a=t=>()=>t?[...document.querySelectorAll(t)].map((t=>t.form)):[];function s(){const t=[...o],e=r(t);return a(e)}const i='password',u='form_key',d=['recaptcha-v3-token','g-recaptcha-response','h-captcha-response',i],f=()=>{try{return window.sessionStorage}catch{return}},m='__shopify_v',_=t=>t.elements[u];function p(t,e,n=!1){try{const o=window.sessionStorage,c=JSON.parse(o.getItem(e)),{data:r}=function(t){const{data:e,action:n}=t;return t[m]||n?{data:e,action:n}:{data:t,action:n}}(c);for(const[e,n]of Object.entries(r))t.elements[e]&&(t.elements[e].value=n);n&&o.removeItem(e)}catch(o){console.error('form repopulation failed',{error:o})}}const l='form_type',E='cptcha';function T(t){t.dataset[E]=!0}const w=window,h=w.document,L='Shopify',v='ce_forms',y='captcha';let A=!1;((t,e)=>{const n=(g='f06e6c50-85a8-45c8-87d0-21a2b65856fe',I='https://cdn.shopify.com/shopifycloud/storefront-forms-hcaptcha/ce_storefront_forms_captcha_hcaptcha.v1.5.3.iife.js',D={infoText:'Protected by hCaptcha',privacyText:'Privacy',termsText:'Terms'},(t,e,n)=>{const o=w[L][v],c=o.bindForm;if(c)return c(t,g,e,D).then(n);var r;o.q.push([[t,g,e,D],n]),r=I,A||(h.body.append(Object.assign(h.createElement('script'),{id:'captcha-provider',async:!0,src:r})),A=!0)});var g,I,D;w[L]=w[L]||{},w[L][v]=w[L][v]||{},w[L][v].q=[],w[L][y]=w[L][y]||{},w[L][y].protect=function(t,e){n(t,void 0,e),T(t)},Object.freeze(w[L][y]),function(t,e,n,w,h,L){const[v,y,A,g]=function(t,e,n){const i=e?o:[],u=t?c:[],d=[...i,...u],f=r(d),m=r(i),_=r(d.filter((([t,e])=>n.includes(e))));return[a(f),a(m),a(_),s()]}(w,h,L),I=t=>{const e=t.target;return e instanceof HTMLFormElement?e:e&&e.form},D=t=>v().includes(t);t.addEventListener('submit',(t=>{const e=I(t);if(!e)return;const n=D(e)&&!e.dataset.hcaptchaBound&&!e.dataset.recaptchaBound,o=_(e),c=g().includes(e)&&(!o||!o.value);(n||c)&&t.preventDefault(),c&&!n&&(function(t){try{if(!f())return;!function(t){const e=f();if(!e)return;const n=_(t);if(!n)return;const o=n.value;o&&e.removeItem(o)}(t);const e=Array.from(Array(32),(()=>Math.random().toString(36)[2])).join('');!function(t,e){_(t)||t.append(Object.assign(document.createElement('input'),{type:'hidden',name:u})),t.elements[u].value=e}(t,e),function(t,e){const n=f();if(!n)return;const o=[...t.querySelectorAll(`input[type='${i}']`)].map((({name:t})=>t)),c=[...d,...o],r={};for(const[a,s]of new FormData(t).entries())c.includes(a)||(r[a]=s);n.setItem(e,JSON.stringify({[m]:1,action:t.action,data:r}))}(t,e)}catch(e){console.error('failed to persist form',e)}}(e),e.submit())}));const S=(t,e)=>{t&&!t.dataset[E]&&(n(t,e.some((e=>e===t))),T(t))};for(const o of['focusin','change'])t.addEventListener(o,(t=>{const e=I(t);D(e)&&S(e,y())}));const B=e.get('form_key'),M=e.get(l),P=B&&M;t.addEventListener('DOMContentLoaded',(()=>{const t=y();if(P)for(const e of t)e.elements[l].value===M&&p(e,B);[...new Set([...A(),...v().filter((t=>'true'===t.dataset.shopifyCaptcha))])].forEach((e=>S(e,t)))}))}(h,new URLSearchParams(w.location.search),n,t,e,['guest_login'])})(!0,!0)}();</script>
+
+<script>(function () {var userAgent = navigator.userAgent;var platform = navigator.platform;var maxTouchPoints = navigator.maxTouchPoints || 0;var isIOS = /iPad|iPhone|iPod/.test(platform) || (platform === 'MacIntel' && maxTouchPoints > 1);var isMacSafari = platform.indexOf('Mac') === 0 && /Safari/.test(userAgent) && !/Chrome|Chromium|CriOS|FxiOS|Edg|OPR|Android/.test(userAgent);var isAppleSafari = isIOS || isMacSafari;if (isAppleSafari) {fetch('/sf_private_access_tokens' + location.search).catch(function () {});}function browserMajorVersion(pattern) {var match = userAgent.match(pattern);return match ? parseInt(match[1], 10) : null;}function shouldLoadAutosizesPolyfill() {if (!window.PerformanceObserver?.supportedEntryTypes?.includes('paint')) {return false;}var chromeVersion = browserMajorVersion(/Chrome\/(\d+)/);if (chromeVersion !== null) {return chromeVersion < 126;}var firefoxVersion = browserMajorVersion(/Firefox\/(\d+)/);if (firefoxVersion !== null) {return firefoxVersion < 150;}var safariVersion = isAppleSafari ? browserMajorVersion(/Version\/(\d+).*Safari\//) : null;if (safariVersion !== null) {return safariVersion < 27;}return true;}if (shouldLoadAutosizesPolyfill()) {var autosizesScript = document.createElement('script');autosizesScript.async = true;autosizesScript.crossOrigin = 'anonymous';autosizesScript.src = "/cdn/shopifycloud/storefront/assets/storefront/autosizes-84416378.js";(document.head || document.documentElement).appendChild(autosizesScript);}window.ShopifyAnalytics = window.ShopifyAnalytics || {};window.ShopifyAnalytics.performance = window.ShopifyAnalytics.performance || {};(function () {var LONG_FRAME_THRESHOLD = 50;var longAnimationFrames = [];var activeRafId = null;function collectLongFrames() {var previousTime = null;function rafMonitor(now) {if (activeRafId === null) {return;}var delta = now - previousTime;if (delta > LONG_FRAME_THRESHOLD) {longAnimationFrames.push({startTime: previousTime,endTime: now,});}previousTime = now;activeRafId = requestAnimationFrame(rafMonitor);}previousTime = performance.now();activeRafId = requestAnimationFrame(rafMonitor);}if (!window.PerformanceObserver?.supportedEntryTypes?.includes('long-animation-frame')) {collectLongFrames();var timeoutId = setTimeout(function () {cancelAnimationFrame(activeRafId);}, 10000);window.ShopifyAnalytics.performance.getLongAnimationFrames = function (stopCollection) {if (stopCollection === undefined) {stopCollection = false;}if (stopCollection) {clearTimeout(timeoutId);cancelAnimationFrame(activeRafId);}return longAnimationFrames;};}})();})();</script>
+<script>window.Shopify=window.Shopify||{};window.Shopify.webmcp={pageVariant:true};</script>
+<script>(()=>{var d="shopify:webmcp_adapter_loaded",n=Symbol.for("shopify.webmcp_adapter_loading");function s(c,a,{win:r=window,doc:o=document}={}){function p(){try{return r.localStorage.getItem(d)==="true"}catch{return!1}}function l(){try{r.localStorage.setItem(d,"true")}catch{}}function u(){return typeof(o.modelContext||r.navigator?.modelContext)?.registerTool=="function"}function f(){if(r[n]||!u())return;let t=o.head||o.getElementsByTagName("head")[0];if(!t)return;let e=o.createElement("script");e.type="module",e.crossOrigin="anonymous",a&&(e.integrity=a),e.src=c,e.addEventListener("load",l,{once:!0}),e.addEventListener("error",()=>{r[n]=!1},{once:!0}),t.appendChild(e),r[n]=!0}function _(t){let e=o.getElementById("shopify-origin-trials");if(!e||r.__shopifyOriginTrialsDone){t();return}e.addEventListener("load",t,{once:!0}),e.addEventListener("error",t,{once:!0})}function i(){_(()=>r.setTimeout(f,0))}function m(){o.addEventListener("DOMContentLoaded",i,{once:!0})}p()?i():m()}s("\/cdn\/shopifycloud\/storefront\/assets\/storefront\/webmcp-f2c7e115.js","sha256-yxTnz8MXPs9PsqZUgco5NBrdINJtbRzOHPFz1IUHz+w=");})();
+</script>
+<script data-source-attribution="shopify.dynamic_checkout.dynamic.init">var Shopify=Shopify||{};Shopify.PaymentButton=Shopify.PaymentButton||{isStorefrontPortableWallets:!0,init:function(){window.Shopify.PaymentButton.init=function(){};var t=document.createElement("script");t.src="/cdn/shopifycloud/portable-wallets/latest/portable-wallets.en.js",t.type="module",document.head.appendChild(t)}};
+</script>
+<script data-source-attribution="shopify.dynamic_checkout.buyer_consent">
+  function portableWalletsFindBuyerConsent(e){if(!e)return[document.getElementById("shopify-buyer-consent"),document.getElementById("shopify-subscription-policy-button")];let t=e.parentNode?.firstElementChild;for(;t&&"shopify-buyer-consent"!==t.id;)t=t.nextElementSibling;return[t,t?.querySelector("#shopify-subscription-policy-button")]}function portableWalletsOpenPolicy(e){let t=(e.target.closest?.("#shopify-subscription-policy-button")?.closest("#shopify-buyer-consent:not(.hidden)"))?.parentNode?.firstElementChild;for(;t&&!t.portableWalletsPolicyCallback;)t=t.nextElementSibling;t?.portableWalletsPolicyCallback(e)}function portableWalletsSetPolicyCallback(e,t){t?.isConnected&&e&&(t.portableWalletsPolicyCallback=e,(e=t.getRootNode()).removeEventListener("click",e.portableWalletsPolicyListener,!0),e.portableWalletsPolicyListener=portableWalletsOpenPolicy,e.addEventListener("click",portableWalletsOpenPolicy,!0))}function portableWalletsHideBuyerConsent(e,t){var[l,o]=portableWalletsFindBuyerConsent(t);portableWalletsSetPolicyCallback(e,t),l&&o&&(l.classList.add("hidden"),l.setAttribute("aria-hidden","true"),o.removeEventListener("click",e))}function portableWalletsShowBuyerConsent(e,t){var[l,o]=portableWalletsFindBuyerConsent(t);portableWalletsSetPolicyCallback(e,t),l&&o&&(l.classList.remove("hidden"),l.removeAttribute("aria-hidden"),t||o.addEventListener("click",e))}window.Shopify?.PaymentButton&&(window.Shopify.PaymentButton.hideBuyerConsent=portableWalletsHideBuyerConsent,window.Shopify.PaymentButton.showBuyerConsent=portableWalletsShowBuyerConsent);
+</script>
+<script data-source-attribution="shopify.dynamic_checkout.cart.bootstrap">document.addEventListener("DOMContentLoaded",(function(){function t(){return document.querySelector("shopify-accelerated-checkout-cart, shopify-accelerated-checkout")}if(t())Shopify.PaymentButton.init();else{new MutationObserver((function(e,n){t()&&(Shopify.PaymentButton.init(),n.disconnect())})).observe(document.body,{childList:!0,subtree:!0})}}));
+</script>
+
+<script id="shopify-cfh-end">window.performance && window.performance.mark && window.performance.mark('shopify.content_for_header.end');</script>
+<link href="/cdn/shop/t/46/assets/theme.css?v=179298319058993324921796274812" rel="stylesheet" type="text/css" media="all" /><!-- BEGIN app block: shopify://apps/hulk-contact-form-builder/blocks/app-embed/b6b8dd14-356b-4725-a4ed-77232212b3c3 --><!-- BEGIN app snippet: hulkapps-formbuilder-theme-ext --><style id="hulk-fb-spinner-css">
+  .pxFormGenerator.hulk-fb-is-loading {
+    position: relative;
+    min-height: 180px;
+  }
+  .pxFormGenerator .hulk-fb-spinner {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: rgba(255, 255, 255, 0.92);
+    transition: opacity 0.2s ease;
+  }
+  .pxFormGenerator:not(.hulk-fb-is-loading) .hulk-fb-spinner {
+    display: none;
+  }
+  .pxFormGenerator .hulk-fb-spinner__ring {
+    box-sizing: border-box;
+    width: 28px;
+    height: 28px;
+    border: 2px solid #d4d4d4;
+    border-top-color: #333;
+    border-radius: 50%;
+    animation: hulk-fb-spin 0.7s linear infinite;
+  }
+  .pxFormGenerator .hulk-fb-spinner__label {
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 13px;
+    line-height: 1.3;
+    color: #666;
+  }
+  @keyframes hulk-fb-spin {
+    to { transform: rotate(360deg); }
+  }
+</style>
+
+<script type="text/javascript">
+  
+  if (typeof window.formbuilder_customer != "object") {
+        window.formbuilder_customer = {}
+  }
+
+  
+
+  window.hulkFormBuilder = {form_data: {},
+    shop_domain: "carlington-india.myshopify.com",
+    shop_data: {"shop_P-p0p4bgC3Yecw_mmUJf1Q":{"shop_uuid":"P-p0p4bgC3Yecw_mmUJf1Q","shop_timezone":"Asia\/Kolkata","shop_id":102527,"shop_is_after_submit_enabled":true,"shop_shopify_plan":"Basic","shop_shopify_domain":"carlington-india.myshopify.com","shop_created_at":"2024-03-09T01:26:37.092-06:00","is_skip_metafield":false,"shop_deleted":false,"shop_disabled":false,"shop_redirect_allowed_hosts":["carlington-india.myshopify.com","www.carlington-india.myshopify.com","www.carlington.in","carlington.in"]}},
+    settings_data: {"shop_settings":{"shop_customise_msgs":[],"default_customise_msgs":{"is_required":"is required","thank_you":"Thank you! The form was submitted successfully.","processing":"Processing...","valid_data":"Please provide valid data","valid_email":"Provide valid email format","valid_tags":"HTML Tags are not allowed","valid_phone":"Provide valid phone number","valid_captcha":"Please provide a valid CAPTCHA response.","valid_url":"Provide valid URL","only_number_alloud":"Provide valid number in","number_less":"must be less than","number_more":"must be more than","image_must_less":"Image must be less than 20MB","image_number":"Images allowed","image_extension":"Invalid extension! Please provide image file","error_image_upload":"Error in image upload. Please try again.","error_file_upload":"Error in file upload. Please try again.","your_response":"Your response","error_form_submit":"Error occur.Please try again after sometime.","email_submitted":"Form with this email is already submitted","invalid_email_by_zerobounce":"The email address you entered appears to be invalid. Please check it and try again.","download_file":"Download file","card_details_invalid":"Your card details are invalid","card_details":"Card details","please_enter_card_details":"Please enter card details","card_number":"Card number","exp_mm":"Exp MM","exp_yy":"Exp YY","crd_cvc":"CVV","payment_value":"Payment amount","please_enter_payment_amount":"Please enter a payment amount.","address1":"Address line 1","address2":"Address line 2","city":"City","province":"Province","zipcode":"Zip code","country":"Country","blocked_domain":"This form does not accept addresses from","file_must_less":"File must be less than 20MB","file_extension":"Invalid extension! Please provide file","only_file_number_alloud":"files allowed","previous":"Previous","next":"Next","must_have_a_input":"Please enter at least one field.","please_enter_required_data":"Please enter required data","atleast_one_special_char":"Include at least one special character","atleast_one_lowercase_char":"Include at least one lowercase character","atleast_one_uppercase_char":"Include at least one uppercase character","atleast_one_number":"Include at least one number","must_have_8_chars":"Must have 8 characters long","be_between_8_and_12_chars":"Be between 8 and 12 characters long","please_select":"Please Select","phone_submitted":"Form with this phone number is already submitted","user_res_parse_error":"Error while submitting the form","valid_same_values":"values must be the same","product_choice_clear_selection":"Clear Selection","picture_choice_clear_selection":"Clear Selection","remove_all_for_file_image_upload":"Remove All","invalid_file_type_for_image_upload":"You can't upload files of this type.","invalid_file_type_for_signature_upload":"You can't upload files of this type.","max_files_exceeded_for_file_upload":"You can not upload any more files.","max_files_exceeded_for_image_upload":"You can not upload any more files.","file_already_exist":"File already uploaded","max_limit_exceed":"You have added the maximum number of text fields.","cancel_upload_for_file_upload":"Cancel upload","cancel_upload_for_image_upload":"Cancel upload","cancel_upload_for_signature_upload":"Cancel upload"}}},
+    features_data: {"shop_plan_features":{"shop_plan_features":["unlimited-forms","full-design-customization","export-form-submissions","multiple-recipients-for-form-submissions","multiple-admin-notifications","enable-captcha","unlimited-file-uploads","save-submitted-form-data","set-auto-response-message","conditional-logic","form-banner","save-as-draft-facility","include-user-response-in-admin-email","disable-form-submission","forms-limit","submissions-visibility-limit","file-upload"]}},
+    shop: null,
+    shop_id: null,
+    plan_features: null,
+    validateDoubleQuotes: false,
+    assets: {
+      searchableDropdown: "/cdn/shopify_ext/01a23588-f0e1-77ac-99fd-066fa171316c/form-builder-by-hulkapps-90/assets/searchable-dropdown.js",
+      extraFunctions: "/cdn/shopify_ext/01a23588-f0e1-77ac-99fd-066fa171316c/form-builder-by-hulkapps-90/assets/extra-functions.js",
+      extraStyles: "/cdn/shopify_ext/01a23588-f0e1-77ac-99fd-066fa171316c/form-builder-by-hulkapps-90/assets/extra-styles.css",
+      bootstrapStyles: "/cdn/shopify_ext/01a23588-f0e1-77ac-99fd-066fa171316c/form-builder-by-hulkapps-90/assets/theme-app-extension-bootstrap.css",
+    },
+    translations: {
+      htmlTagNotAllowed: "HTML Tags are not allowed",
+      sqlQueryNotAllowed: "SQL Queries are not allowed",
+      doubleQuoteNotAllowed: "Double quotes are not allowed",
+      
+      maxTextFieldsReached: "You have added the maximum number of text fields.",
+      
+
+      
+      zerobounceApiErrorMsg: "We couldn\u0026#39;t verify your email due to a technical issue. Please try again later.",
+    }
+
+  }
+
+  
+
+  window.FbThemeAppExtSettingsHash = {}</script>
+<!-- END app snippet --><!-- END app block --><!-- BEGIN app block: shopify://apps/microsoft-clarity/blocks/clarity_js/31c3d126-8116-4b4a-8ba1-baeda7c4aeea -->
+
+
+
+
+<!-- END app block --><script src="/cdn/shopify_ext/01a23588-f0e1-77ac-99fd-066fa171316c/form-builder-by-hulkapps-90/assets/form-builder-script.js" type="text/javascript" defer="defer"></script>
+<link href="https://monorail-edge.shopifysvc.com" rel="dns-prefetch">
+<script>
+  window.__TREKKIE_SHIM_QUEUE = window.__TREKKIE_SHIM_QUEUE || [];
+</script>
+<script>
+  window.ShopifyAnalytics = window.ShopifyAnalytics || {};
+  window.ShopifyAnalytics.meta = window.ShopifyAnalytics.meta || {};
+  window.ShopifyAnalytics.meta.currency = 'INR';
+  var meta = {"page":{"pageType":"page","resourceType":"page","resourceId":166408192311,"requestId":"bbdb9cee-3c70-40e9-aa3f-146026fc3081-1796381608"}};
+  for (var attr in meta) {
+    window.ShopifyAnalytics.meta[attr] = meta[attr];
+  }
+</script>
+<script class="analytics">
+  (function () {
+    var customDocumentWrite = function(content) {
+      var jquery = null;
+
+      if (window.jQuery) {
+        jquery = window.jQuery;
+      } else if (window.Checkout && window.Checkout.$) {
+        jquery = window.Checkout.$;
+      }
+
+      if (jquery) {
+        jquery('body').append(content);
+      }
+    };
+
+    var hasLoggedConversion = function(token) {
+      if (token) {
+        return document.cookie.indexOf('loggedConversion=' + token) !== -1;
+      }
+      return false;
+    }
+
+    var setCookieIfConversion = function(token) {
+      if (token) {
+        var twoMonthsFromNow = new Date(Date.now());
+        twoMonthsFromNow.setMonth(twoMonthsFromNow.getMonth() + 2);
+
+        document.cookie = 'loggedConversion=' + token + '; expires=' + twoMonthsFromNow;
+      }
+    }
+
+    var trekkie = window.ShopifyAnalytics.lib = window.trekkie = window.trekkie || [];
+    window.ShopifyAnalytics.lib.trekkie = window.trekkie;
+    if (trekkie.integrations) {
+      return;
+    }
+    trekkie.methods = [
+      'identify',
+      'page',
+      'ready',
+      'track',
+      'trackForm',
+      'trackLink'
+    ];
+    trekkie.factory = function(method) {
+      return function() {
+        var args = Array.prototype.slice.call(arguments);
+        args.unshift(method);
+        trekkie.push(args);
+        if (method == 'track' || method == 'page') {
+          var pageUrl;
+          try {
+            pageUrl = window.location.href;
+          } catch (e) {}
+          var pageReferrer;
+          try {
+            pageReferrer = document.referrer;
+          } catch (e) {}
+          try {
+            if (window.__TREKKIE_SHIM_QUEUE == null) {
+              window.__TREKKIE_SHIM_QUEUE = [];
+            }
+            window.__TREKKIE_SHIM_QUEUE.push({
+              from: 'trekkie-stub',
+              method: method,
+              args: args.slice(1),
+              pageContext: {
+                url: pageUrl,
+                referrer: pageReferrer
+              }
+            });
+          } catch (e) {
+            // no-op
+          }
+        }
+        return trekkie;
+      };
+    };
+    for (var i = 0; i < trekkie.methods.length; i++) {
+      var key = trekkie.methods[i];
+      trekkie[key] = trekkie.factory(key);
+    }
+    trekkie.load = function(config) {
+      trekkie.config = config || {};
+      trekkie.config.initialDocumentCookie = document.cookie;
+      
+    };
+    trekkie.load(
+      {"Trekkie":{"appName":"storefront","development":false,"defaultAttributes":{"shopId":74987405623,"isMerchantRequest":null,"themeId":192667877687,"themeCityHash":"8928241826149731398","contentLanguage":"en","currency":"INR","eventMetadataId":"465189d6-9f61-4768-a5a2-ae74a95006c6"},"isServerSideCookieWritingEnabled":true,"monorailRegion":"shop_domain","enabledBetaFlags":["7b21cf0b","b13923a8","4c64608a"]},"Session Attribution":{},"S2S":{"facebookCapiEnabled":true,"source":"trekkie-storefront-renderer","apiClientId":580111}}
+    );
+
+    var loaded = false;
+    trekkie.ready(function() {
+      if (loaded) return;
+      loaded = true;
+
+      window.ShopifyAnalytics.lib = window.trekkie;
+
+      var originalDocumentWrite = document.write;
+      document.write = customDocumentWrite;
+      try { window.ShopifyAnalytics.merchantGoogleAnalytics.call(this); } catch(error) {};
+      document.write = originalDocumentWrite;
+
+      var match = window.location.pathname.match(/checkouts\/(.+)\/(thank_you|post_purchase)/)
+      var token = match? match[1]: undefined;
+      if (!hasLoggedConversion(token)) {
+        setCookieIfConversion(token);
+        
+      }
+    });
+
+    window.ShopifyAnalytics.lib.page(null,{"pageType":"page","resourceType":"page","resourceId":166408192311,"requestId":"bbdb9cee-3c70-40e9-aa3f-146026fc3081-1796381608","shopifyEmitted":true});
+
+    var eventsListenerScript = document.createElement('script');
+    eventsListenerScript.async = true;
+    eventsListenerScript.src = "/cdn/shopifycloud/storefront/assets/shop_events_listener-819172a8.js";
+    document.getElementsByTagName('head')[0].appendChild(eventsListenerScript);
+})();</script>
+
+<meta name="shopify-y" content="7932fd14-a8cc-4dd4-9ea6-84ba26d041f0" data-expiration="1827939208000"><meta name="shopify-s" content="4c48f9f2-0e71-4830-a283-96c1b64aa4c2" data-expiration="1796383408000"><meta name="request-id" content="bbdb9cee-3c70-40e9-aa3f-146026fc3081-1796381608"        >
+</head>
+
+  <body class=" "><!-- DRAWER -->
+<template id="drawer-default-template">
+  <style>
+    [hidden] {
+      display: none !important;
+    }
+  </style>
+
+  <button part="outside-close-button" is="close-button" aria-label="Close"><svg role="presentation" stroke-width="2" focusable="false" width="24" height="24" class="icon icon-close" viewBox="0 0 24 24">
+        <path d="M17.658 6.343 6.344 17.657M17.658 17.657 6.344 6.343" stroke="currentColor"></path>
+      </svg></button>
+
+  <div part="overlay"></div>
+
+  <div part="content">
+    <header part="header">
+      <slot name="header"></slot>
+
+      <button part="close-button" is="close-button" aria-label="Close"><svg role="presentation" stroke-width="2" focusable="false" width="24" height="24" class="icon icon-close" viewBox="0 0 24 24">
+        <path d="M17.658 6.343 6.344 17.657M17.658 17.657 6.344 6.343" stroke="currentColor"></path>
+      </svg></button>
+    </header>
+
+    <div part="body">
+      <slot></slot>
+    </div>
+
+    <footer part="footer">
+      <slot name="footer"></slot>
+    </footer>
+  </div>
+</template>
+
+<!-- POPOVER -->
+<template id="popover-default-template">
+  <button part="outside-close-button" is="close-button" aria-label="Close"><svg role="presentation" stroke-width="2" focusable="false" width="24" height="24" class="icon icon-close" viewBox="0 0 24 24">
+        <path d="M17.658 6.343 6.344 17.657M17.658 17.657 6.344 6.343" stroke="currentColor"></path>
+      </svg></button>
+
+  <div part="overlay"></div>
+
+  <div part="content">
+    <header part="title">
+      <slot name="title"></slot>
+    </header>
+
+    <div part="body">
+      <slot></slot>
+    </div>
+  </div>
+</template><a href="#main" class="skip-to-content sr-only">Skip to content</a><!-- BEGIN sections: header-group -->
+<aside id="shopify-section-sections--28692626473271__announcement-bar" class="shopify-section shopify-section-group-header-group shopify-section--announcement-bar"><style>
+    :root {
+      --sticky-announcement-bar-enabled:0;
+    }</style><height-observer variable="announcement-bar">
+    <div class="announcement-bar bg-custom text-custom"style="--background: 255 255 255; --text-color: 26 26 26;"><marquee-text scrolling-speed="20" class="announcement-bar__scrolling-list"><span class="announcement-bar__item" ><p class="bold text-xs" >New Arrivals, New Offers ✨| Exclusive Men's, Women's &amp; Kids' Watches ⌚
+</p>
+
+              <span class="shape-circle shape--sm"></span></span><span class="announcement-bar__item" aria-hidden="true"><p class="bold text-xs" >New Arrivals, New Offers ✨| Exclusive Men's, Women's &amp; Kids' Watches ⌚
+</p>
+
+              <span class="shape-circle shape--sm"></span></span><span class="announcement-bar__item" aria-hidden="true"><p class="bold text-xs" >New Arrivals, New Offers ✨| Exclusive Men's, Women's &amp; Kids' Watches ⌚
+</p>
+
+              <span class="shape-circle shape--sm"></span></span><span class="announcement-bar__item" aria-hidden="true"><p class="bold text-xs" >New Arrivals, New Offers ✨| Exclusive Men's, Women's &amp; Kids' Watches ⌚
+</p>
+
+              <span class="shape-circle shape--sm"></span></span><span class="announcement-bar__item" aria-hidden="true"><p class="bold text-xs" >New Arrivals, New Offers ✨| Exclusive Men's, Women's &amp; Kids' Watches ⌚
+</p>
+
+              <span class="shape-circle shape--sm"></span></span><span class="announcement-bar__item" aria-hidden="true"><p class="bold text-xs" >New Arrivals, New Offers ✨| Exclusive Men's, Women's &amp; Kids' Watches ⌚
+</p>
+
+              <span class="shape-circle shape--sm"></span></span><span class="announcement-bar__item" aria-hidden="true"><p class="bold text-xs" >New Arrivals, New Offers ✨| Exclusive Men's, Women's &amp; Kids' Watches ⌚
+</p>
+
+              <span class="shape-circle shape--sm"></span></span><span class="announcement-bar__item" aria-hidden="true"><p class="bold text-xs" >New Arrivals, New Offers ✨| Exclusive Men's, Women's &amp; Kids' Watches ⌚
+</p>
+
+              <span class="shape-circle shape--sm"></span></span><span class="announcement-bar__item" aria-hidden="true"><p class="bold text-xs" >New Arrivals, New Offers ✨| Exclusive Men's, Women's &amp; Kids' Watches ⌚
+</p>
+
+              <span class="shape-circle shape--sm"></span></span><span class="announcement-bar__item" aria-hidden="true"><p class="bold text-xs" >New Arrivals, New Offers ✨| Exclusive Men's, Women's &amp; Kids' Watches ⌚
+</p>
+
+              <span class="shape-circle shape--sm"></span></span></marquee-text></div>
+  </height-observer>
+
+  <script>
+    document.documentElement.style.setProperty('--announcement-bar-height', Math.round(document.getElementById('shopify-section-sections--28692626473271__announcement-bar').clientHeight) + 'px');
+  </script></aside><header id="shopify-section-sections--28692626473271__header" class="shopify-section shopify-section-group-header-group shopify-section--header"><style>
+  :root {
+    --sticky-header-enabled:0;
+  }
+
+  #shopify-section-sections--28692626473271__header {
+    --header-grid-template: "main-nav logo secondary-nav" / minmax(0, 1fr) auto minmax(0, 1fr);
+    --header-padding-block: var(--spacing-4-5);
+    --header-background-opacity: 1.0;
+    --header-background-blur-radius: 0px;
+    --header-transparent-text-color: 255 255 255;--header-logo-width: 100px;
+      --header-logo-height: 38px;position: relative;
+    top: 0;
+    z-index: 10;
+  }@media screen and (min-width: 700px) {
+    #shopify-section-sections--28692626473271__header {--header-logo-width: 120px;
+        --header-logo-height: 46px;--header-padding-block: var(--spacing-8-5);
+    }
+  }@media screen and (min-width: 1150px) {#shopify-section-sections--28692626473271__header {
+        --header-grid-template: "logo main-nav secondary-nav" / minmax(0, 1fr) fit-content(70%) minmax(0, 1fr);
+      }
+    }</style>
+
+<height-observer variable="header">
+  <store-header class="header"  >
+    <div class="header__wrapper"><div class="header__main-nav">
+        <div class="header__icon-list">
+          <button type="button" class="tap-area lg:hidden" aria-controls="header-sidebar-menu">
+            <span class="sr-only">Open navigation menu</span><svg role="presentation" stroke-width="2" focusable="false" width="22" height="22" class="icon icon-hamburger" viewBox="0 0 22 22">
+        <path d="M1 5h20M1 11h20M1 17h20" stroke="currentColor" stroke-linecap="round"></path>
+      </svg></button>
+
+          <a href="/search" class="tap-area sm:hidden" aria-controls="search-drawer">
+            <span class="sr-only">Open search</span><svg role="presentation" stroke-width="2" focusable="false" width="22" height="22" class="icon icon-search" viewBox="0 0 22 22">
+        <circle cx="11" cy="10" r="7" fill="none" stroke="currentColor"></circle>
+        <path d="m16 15 3 3" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg></a><nav class="header__link-list justify-center wrap" role="navigation">
+              <ul class="contents" role="list">
+
+                  <li><a href="/" class="bold link-faded-reverse" >Home</a></li>
+
+                  <li><details class="relative" is="dropdown-disclosure" trigger="click">
+                          <summary class="text-with-icon gap-2.5 bold link-faded-reverse" data-url="/collections/men-watches">Watches By Gender<svg role="presentation" focusable="false" width="10" height="7" class="icon icon-chevron-bottom" viewBox="0 0 10 7">
+        <path d="m1 1 4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"></path>
+      </svg></summary>
+
+                          <div class="dropdown-menu dropdown-menu--restrictable">
+                            <ul class="contents" role="list"><li><a href="/collections/men-watches" class="dropdown-menu__item group" >
+                                      <span><span class="reversed-link">Men Watches</span></span>
+                                    </a></li><li><a href="/collections/women-watches-1" class="dropdown-menu__item group" >
+                                      <span><span class="reversed-link">Women Watches</span></span>
+                                    </a></li><li><a href="/collections/kids-watch" class="dropdown-menu__item group" >
+                                      <span><span class="reversed-link">Kids Watches</span></span>
+                                    </a></li></ul>
+                          </div>
+                        </details></li>
+
+                  <li><details class="relative" is="dropdown-disclosure" trigger="click">
+                          <summary class="text-with-icon gap-2.5 bold link-faded-reverse" data-url="/collections/women-watches">Watches By Collection<svg role="presentation" focusable="false" width="10" height="7" class="icon icon-chevron-bottom" viewBox="0 0 10 7">
+        <path d="m1 1 4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"></path>
+      </svg></summary>
+
+                          <div class="dropdown-menu dropdown-menu--restrictable">
+                            <ul class="contents" role="list"><li><a href="/collections/carlington-exclusive-series" class="dropdown-menu__item group" >
+                                      <span><span class="reversed-link">Exclusive Men & Women</span></span>
+                                    </a></li><li><a href="/collections/iconic-series" class="dropdown-menu__item group" >
+                                      <span><span class="reversed-link">Iconic Men & Women</span></span>
+                                    </a></li><li><a href="/collections/elite-ladies" class="dropdown-menu__item group" >
+                                      <span><span class="reversed-link">Elite Men & Women Series</span></span>
+                                    </a></li><li><a href="/products/junior_9121?_pos=1&_sid=1f4737829&_ss=r&variant=48124464365879" class="dropdown-menu__item group" >
+                                      <span><span class="reversed-link">Junior Kids</span></span>
+                                    </a></li><li><a href="/collections/premium-men" class="dropdown-menu__item group" >
+                                      <span><span class="reversed-link">Premium Men</span></span>
+                                    </a></li><li><a href="/collections/endurance-series" class="dropdown-menu__item group" >
+                                      <span><span class="reversed-link">Endurance Series</span></span>
+                                    </a></li><li><a href="/collections/carlington-meridian-series" class="dropdown-menu__item group" >
+                                      <span><span class="reversed-link">Meridian Series</span></span>
+                                    </a></li><li><a href="/collections/carlington-diva-series-1" class="dropdown-menu__item group" >
+                                      <span><span class="reversed-link">Diva Series</span></span>
+                                    </a></li><li><a href="/collections/aristocrat-series" class="dropdown-menu__item group" >
+                                      <span><span class="reversed-link">Aristocrat Series</span></span>
+                                    </a></li><li><a href="/collections/legacy-series" class="dropdown-menu__item group" >
+                                      <span><span class="reversed-link">Legacy Series</span></span>
+                                    </a></li><li><a href="/collections/velocity-series" class="dropdown-menu__item group" >
+                                      <span><span class="reversed-link">Velocity Series</span></span>
+                                    </a></li><li><a href="/collections/carlington-classic-series" class="dropdown-menu__item group" >
+                                      <span><span class="reversed-link">Classic Series</span></span>
+                                    </a></li><li><a href="/collections/carlington-aura-series" class="dropdown-menu__item group" >
+                                      <span><span class="reversed-link">Aura Series</span></span>
+                                    </a></li><li><a href="/collections/scarlet-collection" class="dropdown-menu__item group" >
+                                      <span><span class="reversed-link">Scarlet Series</span></span>
+                                    </a></li><li><a href="/collections/nitro-series" class="dropdown-menu__item group" >
+                                      <span><span class="reversed-link">Nitro Series</span></span>
+                                    </a></li><li><a href="/collections/astro-series" class="dropdown-menu__item group" >
+                                      <span><span class="reversed-link">Astro Series</span></span>
+                                    </a></li></ul>
+                          </div>
+                        </details></li>
+
+                  <li><a href="/pages/our-story" class="bold link-faded-reverse" >About Us</a></li>
+
+                  <li><a href="/pages/warranty-registration" class="bold link-faded-reverse" >Warranty Registration</a></li>
+
+                  <li><a href="/pages/order-tracking" class="bold link-faded-reverse" aria-current="page">Track Order</a></li></ul>
+            </nav></div>
+      </div>
+        <a href="/" class="header__logo"><span class="sr-only">Carlington India</span><img src="/cdn/shop/files/carlington_loo.webp?v=1698188013&amp;width=150" alt="" srcset="/cdn/shop/files/carlington_loo.webp?v=1698188013&amp;width=150 150w, /cdn/shop/files/carlington_loo.webp?v=1698188013&amp;width=150 150w" width="150" height="57" sizes="120px" class="header__logo-image"></a>
+      
+<div class="header__secondary-nav"><div class="header__icon-list"><a href="/search" class="hidden tap-area sm:block" aria-controls="search-drawer">
+            <span class="sr-only">Open search</span><svg role="presentation" stroke-width="2" focusable="false" width="22" height="22" class="icon icon-search" viewBox="0 0 22 22">
+        <circle cx="11" cy="10" r="7" fill="none" stroke="currentColor"></circle>
+        <path d="m16 15 3 3" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg></a><a href="/account" class="tap-area sm:block">
+              <span class="sr-only">Open account page</span><svg role="presentation" stroke-width="2" focusable="false" width="22" height="22" class="icon icon-account" viewBox="0 0 22 22">
+        <circle cx="11" cy="7" r="4" fill="none" stroke="currentColor"></circle>
+        <path d="M3.5 19c1.421-2.974 4.247-5 7.5-5s6.079 2.026 7.5 5" fill="none" stroke="currentColor" stroke-linecap="round"></path>
+      </svg></a><a href="/cart" data-no-instant class="relative tap-area" aria-controls="cart-drawer">
+            <span class="sr-only">Open cart</span>
+<svg 
+  role="presentation"
+  focusable="false"
+  width="24"
+  height="24"
+  class="icon icon-cart"
+  viewBox="0 0 24 24"
+  fill="none"
+>
+  <!-- Bag -->
+  <path
+    d="M7 8H17C17.6 8 18 8.4 18 9V19C18 20.1 17.1 21 16 21H8C6.9 21 6 20.1 6 19V9C6 8.4 6.4 8 7 8Z"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- Handle -->
+  <path
+    d="M9 8V6.5C9 4.6 10.6 3 12.5 3C14.4 3 16 4.6 16 6.5V8"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg><style>.header__cart-count .count-bubble { background: #ffffff; color: #151515; font-weight: 700; }</style>
+            <div class="header__cart-count">
+              <cart-count class="count-bubble opacity-0" aria-hidden="true">0</cart-count>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </store-header>
+</height-observer><navigation-drawer mobile-opening="bottom" open-from="left" id="header-sidebar-menu" class="navigation-drawer drawer lg:hidden" >
+    <button is="close-button" aria-label="Close"class="sm-max:hidden"><svg role="presentation" stroke-width="2" focusable="false" width="19" height="19" class="icon icon-close" viewBox="0 0 24 24">
+        <path d="M17.658 6.343 6.344 17.657M17.658 17.657 6.344 6.343" stroke="currentColor"></path>
+      </svg></button><div class="panel-list__wrapper">
+  <div class="panel">
+    <div class="panel__wrapper" >
+      <div class="panel__scroller v-stack gap-8"><ul class="v-stack gap-4">
+<li class="h3 sm:h4"><a href="/" class="group block w-full">
+                  <span><span class="reversed-link">Home</span></span>
+                </a></li>
+<li class="h3 sm:h4"><button class="text-with-icon w-full group justify-between" aria-expanded="false" data-panel="1-0">
+                  <span>Watches By Gender</span>
+                  <span class="circle-chevron group-hover:colors group-expanded:colors"><svg role="presentation" focusable="false" width="5" height="8" class="icon icon-chevron-right-small reverse-icon" viewBox="0 0 5 8">
+        <path d="m.75 7 3-3-3-3" fill="none" stroke="currentColor" stroke-width="1.5"></path>
+      </svg></span>
+                </button></li>
+<li class="h3 sm:h4"><button class="text-with-icon w-full group justify-between" aria-expanded="false" data-panel="1-1">
+                  <span>Watches By Collection</span>
+                  <span class="circle-chevron group-hover:colors group-expanded:colors"><svg role="presentation" focusable="false" width="5" height="8" class="icon icon-chevron-right-small reverse-icon" viewBox="0 0 5 8">
+        <path d="m.75 7 3-3-3-3" fill="none" stroke="currentColor" stroke-width="1.5"></path>
+      </svg></span>
+                </button></li>
+<li class="h3 sm:h4"><a href="/pages/our-story" class="group block w-full">
+                  <span><span class="reversed-link">About Us</span></span>
+                </a></li>
+<li class="h3 sm:h4"><a href="/pages/warranty-registration" class="group block w-full">
+                  <span><span class="reversed-link">Warranty Registration</span></span>
+                </a></li>
+<li class="h3 sm:h4"><a href="/pages/order-tracking" class="group block w-full">
+                  <span><span class="reversed-link">Track Order</span></span>
+                </a></li></ul></div><div class="panel-footer v-stack gap-5"><div class="panel-footer__localization-wrapper h-stack gap-6 border-t md:hidden"><a href="/account" class="panel-footer__account-link bold text-sm">Account</a></div></div></div>
+  </div><div class="panel gap-8">
+      <div class="panel__wrapper"  hidden>
+                  <ul class="v-stack gap-4">
+                    <li class="lg:hidden">
+                      <button class="text-with-icon h6 text-subdued" data-panel="0"><svg role="presentation" focusable="false" width="7" height="10" class="icon icon-chevron-left reverse-icon" viewBox="0 0 7 10">
+        <path d="M6 1 2 5l4 4" fill="none" stroke="currentColor" stroke-width="2"></path>
+      </svg>Watches By Gender
+                      </button>
+                    </li><li class="h3 sm:h4"><a class="group block w-full" href="/collections/men-watches"><span><span class="reversed-link">Men Watches</span></span>
+                            </a></li><li class="h3 sm:h4"><a class="group block w-full" href="/collections/women-watches-1"><span><span class="reversed-link">Women Watches</span></span>
+                            </a></li><li class="h3 sm:h4"><a class="group block w-full" href="/collections/kids-watch"><span><span class="reversed-link">Kids Watches</span></span>
+                            </a></li></ul></div><div class="panel__wrapper"  hidden>
+                  <ul class="v-stack gap-4">
+                    <li class="lg:hidden">
+                      <button class="text-with-icon h6 text-subdued" data-panel="0"><svg role="presentation" focusable="false" width="7" height="10" class="icon icon-chevron-left reverse-icon" viewBox="0 0 7 10">
+        <path d="M6 1 2 5l4 4" fill="none" stroke="currentColor" stroke-width="2"></path>
+      </svg>Watches By Collection
+                      </button>
+                    </li><li class="h3 sm:h4"><a class="group block w-full" href="/collections/carlington-exclusive-series"><span><span class="reversed-link">Exclusive Men & Women</span></span>
+                            </a></li><li class="h3 sm:h4"><a class="group block w-full" href="/collections/iconic-series"><span><span class="reversed-link">Iconic Men & Women</span></span>
+                            </a></li><li class="h3 sm:h4"><a class="group block w-full" href="/collections/elite-ladies"><span><span class="reversed-link">Elite Men & Women Series</span></span>
+                            </a></li><li class="h3 sm:h4"><a class="group block w-full" href="/products/junior_9121?_pos=1&_sid=1f4737829&_ss=r&variant=48124464365879"><span><span class="reversed-link">Junior Kids</span></span>
+                            </a></li><li class="h3 sm:h4"><a class="group block w-full" href="/collections/premium-men"><span><span class="reversed-link">Premium Men</span></span>
+                            </a></li><li class="h3 sm:h4"><a class="group block w-full" href="/collections/endurance-series"><span><span class="reversed-link">Endurance Series</span></span>
+                            </a></li><li class="h3 sm:h4"><a class="group block w-full" href="/collections/carlington-meridian-series"><span><span class="reversed-link">Meridian Series</span></span>
+                            </a></li><li class="h3 sm:h4"><a class="group block w-full" href="/collections/carlington-diva-series-1"><span><span class="reversed-link">Diva Series</span></span>
+                            </a></li><li class="h3 sm:h4"><a class="group block w-full" href="/collections/aristocrat-series"><span><span class="reversed-link">Aristocrat Series</span></span>
+                            </a></li><li class="h3 sm:h4"><a class="group block w-full" href="/collections/legacy-series"><span><span class="reversed-link">Legacy Series</span></span>
+                            </a></li><li class="h3 sm:h4"><a class="group block w-full" href="/collections/velocity-series"><span><span class="reversed-link">Velocity Series</span></span>
+                            </a></li><li class="h3 sm:h4"><a class="group block w-full" href="/collections/carlington-classic-series"><span><span class="reversed-link">Classic Series</span></span>
+                            </a></li><li class="h3 sm:h4"><a class="group block w-full" href="/collections/carlington-aura-series"><span><span class="reversed-link">Aura Series</span></span>
+                            </a></li><li class="h3 sm:h4"><a class="group block w-full" href="/collections/scarlet-collection"><span><span class="reversed-link">Scarlet Series</span></span>
+                            </a></li><li class="h3 sm:h4"><a class="group block w-full" href="/collections/nitro-series"><span><span class="reversed-link">Nitro Series</span></span>
+                            </a></li><li class="h3 sm:h4"><a class="group block w-full" href="/collections/astro-series"><span><span class="reversed-link">Astro Series</span></span>
+                            </a></li></ul></div>
+    </div></div></navigation-drawer><script>
+  document.documentElement.style.setProperty('--header-height', Math.round(document.getElementById('shopify-section-sections--28692626473271__header').clientHeight) + 'px');
+</script>
+
+</header>
+<!-- END sections: header-group --><!-- BEGIN sections: overlay-group -->
+<div id="shopify-section-sections--28692627554615__privacy-banner" class="shopify-section shopify-section-group-overlay-group shopify-section--privacy-banner"><privacy-bar class="privacy-bar" hidden>
+  <div class="privacy-bar__inner">
+    <button type="button" class="privacy-bar__close" data-action="close">
+      <span class="sr-only">Close</span><svg role="presentation" stroke-width="2" focusable="false" width="10" height="10" class="icon icon-delete" viewBox="0 0 10 10">
+        <path d="m.757.757 8.486 8.486m-8.486 0L9.243.757" stroke="currentColor"></path>
+      </svg></button>
+
+    <div class="v-stack gap-4">
+      <div class="v-stack gap-2"><p class="bold">Cookie policy</p><div class="prose text-xs"><p>We use cookies and similar technologies to provide the best experience on our website. Refer to our Privacy Policy for more information.</p></div></div>
+
+      <div class="h-stack gap-2">
+        <button type="button" class="button button--sm" data-action="accept">Accept</button>
+        <button type="button" class="button button--sm button--subdued" data-action="decline">Decline</button>
+      </div>
+    </div>
+  </div>
+</privacy-bar>
+
+</div><div id="shopify-section-sections--28692627554615__cart-drawer" class="shopify-section shopify-section-group-overlay-group"><link href="/cdn/shop/t/46/assets/cart-drawer-extras.css?v=4632732478437732601796274812" rel="stylesheet" type="text/css" media="all" /><link href="/cdn/shop/t/46/assets/cart-drawer-empty.css?v=135169565821943979561796274812" rel="stylesheet" type="text/css" media="all" /><script src="/cdn/shop/t/46/assets/cart-drawer-extras.js?v=140777261098834571111796274812" defer></script>
+
+<cart-drawer  data-cd-loader class="cart-drawer drawer drawer--lg" id="cart-drawer" style="--cd-ink: #1a1a1a; --cd-brand: #ffbb00; --cd-brand-text: #080808; --cd-sale: #f83a3a; --cd-badge: #803cee; --cd-error: #f83a3a; --button-background-primary: 255 187 0; --button-text-primary: 8 8 8; --button-background-secondary: 240 196 23; --button-text-secondary: 26 26 26; --on-sale-text: 248 58 58; --on-sale-badge-background: 248 58 58; --on-sale-badge-text: 255 255 255; --primary-badge-background: 128 60 238; --primary-badge-text: 255 255 255;"><div class="cde empty-state">
+  <div class="cde-head">
+    <p class="cde-head__title">Your items (0 items)</p>
+    <button type="button" is="close-button" class="cde-head__close">
+      <span class="sr-only">Close</span><svg role="presentation" stroke-width="2" focusable="false" width="24" height="24" class="icon icon-close" viewBox="0 0 24 24">
+        <path d="M17.658 6.343 6.344 17.657M17.658 17.657 6.344 6.343" stroke="currentColor"></path>
+      </svg></button>
+  </div>
+
+  <div class="cde-empty"><h2 class="cde-empty__title">Your cart&#39;s not ticking yet!</h2><svg class="cde-empty__art" viewBox="0 0 200 180" fill="none" aria-hidden="true" focusable="false">
+        <path d="M76 14h48l-4 34H80l-4-34Z" fill="#ffbb00" stroke="#1a1a1a" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M80 132h40l4 34H76l4-34Z" fill="#ffbb00" stroke="#1a1a1a" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M84 24h32M86 36h28M86 146h28M84 156h32" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" opacity=".35"/>
+        <rect x="148" y="82" width="10" height="16" rx="2" fill="#fff" stroke="#1a1a1a" stroke-width="3"/>
+        <circle cx="100" cy="90" r="50" fill="#fff" stroke="#1a1a1a" stroke-width="3.5"/>
+        <circle cx="100" cy="90" r="41" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="2 6" stroke-linecap="round"/>
+        <circle cx="86" cy="76" r="4" fill="#1a1a1a"/>
+        <circle cx="114" cy="76" r="4" fill="#1a1a1a"/>
+        <path d="M100 92 77 108M100 92l26 13" stroke="#1a1a1a" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="100" cy="92" r="4.5" fill="#ffbb00" stroke="#1a1a1a" stroke-width="2"/>
+        <path d="M78 84c-1 4-1 7 1 9" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" opacity=".5"/>
+        <path d="M160 40l10-8M164 52l13-2M154 30l3-12" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round"/>
+        <path d="M30 168h140" stroke="#1a1a1a" stroke-width="2.5" stroke-linecap="round"/>
+      </svg><p class="cde-empty__text">Time&#39;s running out — pick something stylish before your favourites sell out.</p></div><div class="cde-best">
+      <div class="cde-best__head"><span class="cde-best__kicker">start with</span><h3 class="cde-best__title">Our Bestsellers<svg class="cde-best__swoosh" viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 7C50 2 140 1 198 6" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" fill="none"/></svg>
+        </h3>
+      </div>
+
+      <cde-scroller
+        data-watch="frontpage"
+        data-watch-count="8"
+        data-jewel-count="0"
+        data-tag="Bestseller"
+        data-off="[amount] OFF"
+        data-add="Add"
+        data-options="Select"
+      >
+        <div class="cde-best__list" data-cde-list role="list"><div class="cde-card" role="listitem"><span class="cde-card__tag"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 .6l1.6 3.4 3.7.4-2.8 2.5.8 3.7L6 8.8l-3.3 1.8.8-3.7L.7 4.4l3.7-.4L6 .6Z"/></svg>Bestseller</span><a href="/products/carlington-velocity-series-analog-digital-sports-watches-for-men-and-boys-with-alarm-stopwatch-backlit-display-dualtime-silicone-rubber-strap-water-shock-resiatant-ct_8058" class="cde-card__media" tabindex="-1" aria-hidden="true"><img src="/cdn/shop/files/1_f3409e32-40ad-48bf-b99e-cad7759acf43.jpg?width=400" alt="Velocity Series Men Analog-Digital Multicolor Dial Silicone Rubber Strap Sports Watch CT_8058" width="400" height="400" loading="lazy" sizes="(min-width: 700px) 200px, 45vw" class="cde-card__img"></a><div class="cde-card__body"><a href="/products/carlington-velocity-series-analog-digital-sports-watches-for-men-and-boys-with-alarm-stopwatch-backlit-display-dualtime-silicone-rubber-strap-water-shock-resiatant-ct_8058" class="cde-card__title">Velocity Series Men Analog-Digital Multicolor Dial Silicone Rubber Strap Sports Watch CT_8058</a><p class="cde-card__price"><span class="cde-card__now">₹ 1,698.00</span><s class="cde-card__compare">₹ 2,999.00</s><span class="cde-card__off">₹1,301 OFF</span></p><button type="button" class="cde-card__add" data-cde-add="51517750903095" aria-label="Add: Velocity Series Men Analog-Digital Multicolor Dial Silicone Rubber Strap Sports Watch CT_8058">Add</button></div></div><div class="cde-card" role="listitem"><span class="cde-card__tag"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 .6l1.6 3.4 3.7.4-2.8 2.5.8 3.7L6 8.8l-3.3 1.8.8-3.7L.7 4.4l3.7-.4L6 .6Z"/></svg>Bestseller</span><a href="/products/carlington-endurance-analog-digital-sports-watch-for-men-and-boys-ct-9140-teal" class="cde-card__media" tabindex="-1" aria-hidden="true"><img src="/cdn/shop/files/1_70c545a1-5a6e-435f-a26b-e5dbcfe0cf5e.jpg?width=400" alt="Endurance Series Men Analog-Digital Black Dial Silicone Strap Sports Watch CT_9140" width="400" height="400" loading="lazy" sizes="(min-width: 700px) 200px, 45vw" class="cde-card__img"></a><div class="cde-card__body"><a href="/products/carlington-endurance-analog-digital-sports-watch-for-men-and-boys-ct-9140-teal" class="cde-card__title">Endurance Series Men Analog-Digital Black Dial Silicone Strap Sports Watch CT_9140</a><p class="cde-card__price"><span class="cde-card__now">₹ 999.00</span><s class="cde-card__compare">₹ 2,999.00</s><span class="cde-card__off">₹2,000 OFF</span></p><button type="button" class="cde-card__add" data-cde-add="50177723138359" aria-label="Add: Endurance Series Men Analog-Digital Black Dial Silicone Strap Sports Watch CT_9140">Add</button></div></div><div class="cde-card" role="listitem"><span class="cde-card__tag"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 .6l1.6 3.4 3.7.4-2.8 2.5.8 3.7L6 8.8l-3.3 1.8.8-3.7L.7 4.4l3.7-.4L6 .6Z"/></svg>Bestseller</span><a href="/products/carlington-edurance-series-digital-analog-watch-9105" class="cde-card__media" tabindex="-1" aria-hidden="true"><img src="/cdn/shop/products/37-a.jpg?width=400" alt="Endurance Series Men Analog-Digital Dial Green Silicone Strap Sports Watch CT_9105" width="400" height="400" loading="lazy" sizes="(min-width: 700px) 200px, 45vw" class="cde-card__img"></a><div class="cde-card__body"><a href="/products/carlington-edurance-series-digital-analog-watch-9105" class="cde-card__title">Endurance Series Men Analog-Digital Dial Green Silicone Strap Sports Watch CT_9105</a><p class="cde-card__price"><span class="cde-card__now">₹ 999.00</span><s class="cde-card__compare">₹ 6,999.00</s><span class="cde-card__off">₹6,000 OFF</span></p><button type="button" class="cde-card__add" data-cde-add="46845583753527" aria-label="Add: Endurance Series Men Analog-Digital Dial Green Silicone Strap Sports Watch CT_9105">Add</button></div></div><div class="cde-card" role="listitem"><span class="cde-card__tag"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 .6l1.6 3.4 3.7.4-2.8 2.5.8 3.7L6 8.8l-3.3 1.8.8-3.7L.7 4.4l3.7-.4L6 .6Z"/></svg>Bestseller</span><a href="/products/carlington-velocity-series-analog-digital-sports-watches-for-men-and-boys-with-alarm-stopwatch-backlit-display-dualtime-silicone-rubber-strap-water-shock-resiatant-ct_8140-1" class="cde-card__media" tabindex="-1" aria-hidden="true"><img src="/cdn/shop/files/1_8812eb1d-67d3-42e9-9b9d-fa32531ca401.jpg?width=400" alt="Velocity Series Men Analog-Digital Black Dial Silicone Rubber Strap Sports Watch CT_8140" width="400" height="400" loading="lazy" sizes="(min-width: 700px) 200px, 45vw" class="cde-card__img"></a><div class="cde-card__body"><a href="/products/carlington-velocity-series-analog-digital-sports-watches-for-men-and-boys-with-alarm-stopwatch-backlit-display-dualtime-silicone-rubber-strap-water-shock-resiatant-ct_8140-1" class="cde-card__title">Velocity Series Men Analog-Digital Black Dial Silicone Rubber Strap Sports Watch CT_8140</a><p class="cde-card__price"><span class="cde-card__now">₹ 1,898.00</span><s class="cde-card__compare">₹ 2,999.00</s><span class="cde-card__off">₹1,101 OFF</span></p><button type="button" class="cde-card__add" data-cde-add="51518171775287" aria-label="Add: Velocity Series Men Analog-Digital Black Dial Silicone Rubber Strap Sports Watch CT_8140">Add</button></div></div><div class="cde-card" role="listitem"><span class="cde-card__tag"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 .6l1.6 3.4 3.7.4-2.8 2.5.8 3.7L6 8.8l-3.3 1.8.8-3.7L.7 4.4l3.7-.4L6 .6Z"/></svg>Bestseller</span><a href="/products/carlington-aristocrat-series-analog-watches-for-men-with-premium-leather-strap-ct-1080" class="cde-card__media" tabindex="-1" aria-hidden="true"><img src="/cdn/shop/files/1_783f90a4-4d7e-4319-9712-c5b071527522.jpg?width=400" alt="Aristocrat Series Men Analog Brown Dial Leather Strap Casual &amp; Formal Watch CT_1078" width="400" height="400" loading="lazy" sizes="(min-width: 700px) 200px, 45vw" class="cde-card__img"></a><div class="cde-card__body"><a href="/products/carlington-aristocrat-series-analog-watches-for-men-with-premium-leather-strap-ct-1080" class="cde-card__title">Aristocrat Series Men Analog Brown Dial Leather Strap Casual &amp; Formal Watch CT_1078</a><p class="cde-card__price"><span class="cde-card__now">₹ 999.00</span><s class="cde-card__compare">₹ 2,499.00</s><span class="cde-card__off">₹1,500 OFF</span></p><button type="button" class="cde-card__add" data-cde-add="51522536145207" aria-label="Add: Aristocrat Series Men Analog Brown Dial Leather Strap Casual &amp; Formal Watch CT_1078">Add</button></div></div><div class="cde-card" role="listitem"><span class="cde-card__tag"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 .6l1.6 3.4 3.7.4-2.8 2.5.8 3.7L6 8.8l-3.3 1.8.8-3.7L.7 4.4l3.7-.4L6 .6Z"/></svg>Bestseller</span><a href="/products/carlington-endurance-analog-digital-sports-watch-for-men-and-boys-ct-9140-black" class="cde-card__media" tabindex="-1" aria-hidden="true"><img src="/cdn/shop/files/1_77e3aa8d-c883-4ccf-b840-8487308ed7be.jpg?width=400" alt="Endurance Series Men Analog-Digital Black Dial Silicone Strap Sports Watch CT_9140" width="400" height="400" loading="lazy" sizes="(min-width: 700px) 200px, 45vw" class="cde-card__img"></a><div class="cde-card__body"><a href="/products/carlington-endurance-analog-digital-sports-watch-for-men-and-boys-ct-9140-black" class="cde-card__title">Endurance Series Men Analog-Digital Black Dial Silicone Strap Sports Watch CT_9140</a><p class="cde-card__price"><span class="cde-card__now">₹ 999.00</span><s class="cde-card__compare">₹ 2,999.00</s><span class="cde-card__off">₹2,000 OFF</span></p><button type="button" class="cde-card__add" data-cde-add="50097129423159" aria-label="Add: Endurance Series Men Analog-Digital Black Dial Silicone Strap Sports Watch CT_9140">Add</button></div></div><div class="cde-card" role="listitem"><span class="cde-card__tag"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 .6l1.6 3.4 3.7.4-2.8 2.5.8 3.7L6 8.8l-3.3 1.8.8-3.7L.7 4.4l3.7-.4L6 .6Z"/></svg>Bestseller</span><a href="/products/carlington-endurance-series-analog-digital-sports-watches-for-men-and-boys-ct_9145-black" class="cde-card__media" tabindex="-1" aria-hidden="true"><img src="/cdn/shop/files/1_66b376f0-11b2-4877-b71b-5195b70cb17b.jpg?width=400" alt="Endurance Series Men Analog-Digital Black Dial Silicone Strap Sports Watch CT_9145" width="400" height="400" loading="lazy" sizes="(min-width: 700px) 200px, 45vw" class="cde-card__img"></a><div class="cde-card__body"><a href="/products/carlington-endurance-series-analog-digital-sports-watches-for-men-and-boys-ct_9145-black" class="cde-card__title">Endurance Series Men Analog-Digital Black Dial Silicone Strap Sports Watch CT_9145</a><p class="cde-card__price"><span class="cde-card__now">₹ 999.00</span><s class="cde-card__compare">₹ 6,999.00</s><span class="cde-card__off">₹6,000 OFF</span></p><button type="button" class="cde-card__add" data-cde-add="50518020227383" aria-label="Add: Endurance Series Men Analog-Digital Black Dial Silicone Strap Sports Watch CT_9145">Add</button></div></div><div class="cde-card" role="listitem"><span class="cde-card__tag"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 .6l1.6 3.4 3.7.4-2.8 2.5.8 3.7L6 8.8l-3.3 1.8.8-3.7L.7 4.4l3.7-.4L6 .6Z"/></svg>Bestseller</span><a href="/products/carlington-analog-digital-sports-watch-3377" class="cde-card__media" tabindex="-1" aria-hidden="true"><img src="/cdn/shop/products/3377_Green_1_190f167f-acc6-40b8-94d7-714ca6329ed0.jpg?width=400" alt="Endurance Series Men Analog-Digital Black Dial Silicone Rubber Strap Sports Watch CT_3377" width="400" height="400" loading="lazy" sizes="(min-width: 700px) 200px, 45vw" class="cde-card__img"></a><div class="cde-card__body"><a href="/products/carlington-analog-digital-sports-watch-3377" class="cde-card__title">Endurance Series Men Analog-Digital Black Dial Silicone Rubber Strap Sports Watch CT_3377</a><p class="cde-card__price"><span class="cde-card__now">₹ 999.00</span><s class="cde-card__compare">₹ 4,999.00</s><span class="cde-card__off">₹4,000 OFF</span></p><a href="/products/carlington-analog-digital-sports-watch-3377" class="cde-card__add" aria-label="Select: Endurance Series Men Analog-Digital Black Dial Silicone Rubber Strap Sports Watch CT_3377">Select</a></div></div></div>
+
+        <div class="cde-best__track" data-cde-track aria-hidden="true">
+          <div class="cde-best__rail"><div class="cde-best__thumb" data-cde-thumb></div></div>
+        </div>
+      </cde-scroller>
+    </div></div><div slot="footer">
+    <a href="/collections/all?sort_by=best-selling" class="cde-all">All products<svg viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M4 5l5 5-5 5M10 5l5 5-5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div></cart-drawer>
+
+
+</div><div id="shopify-section-sections--28692627554615__search-drawer" class="shopify-section shopify-section-group-overlay-group"><search-drawer  class="search-drawer  drawer drawer--lg" id="search-drawer">
+  <form action="/search" method="get" class="v-stack gap-5 sm:gap-8" role="search">
+    <div class="search-input">
+      <input type="search" name="q" placeholder="Search for..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Search">
+      <button type="reset" class="text-subdued">Clear</button>
+      <button type="button" is="close-button">
+        <span class="sr-only">Close</span><svg role="presentation" stroke-width="2" focusable="false" width="24" height="24" class="icon icon-close" viewBox="0 0 24 24">
+        <path d="M17.658 6.343 6.344 17.657M17.658 17.657 6.344 6.343" stroke="currentColor"></path>
+      </svg></button>
+    </div>
+
+    <style>
+      #shopify-section-sections--28692627554615__search-drawer {
+        --predictive-search-column-count: 3;
+      }
+    </style>
+
+    <input type="hidden" name="type" value="product">
+
+    <predictive-search class="predictive-search" section-id="sections--28692627554615__search-drawer"><div slot="results"></div>
+
+      <div slot="loading">
+        <div class="v-stack gap-5 sm:gap-6 ">
+          <div class="h-stack gap-4 sm:gap-5"><span class="skeleton skeleton--tab"></span><span class="skeleton skeleton--tab"></span><span class="skeleton skeleton--tab"></span></div>
+
+          <div class="v-stack gap-4 sm:gap-6"><div class="h-stack align-center gap-5 sm:gap-6">
+                <span class="skeleton skeleton--thumbnail"></span>
+
+                <div class="v-stack gap-3 w-full">
+                  <span class="skeleton skeleton--text" style="--skeleton-text-width: 20%"></span>
+                  <span class="skeleton skeleton--text" style="--skeleton-text-width: 80%"></span>
+                  <span class="skeleton skeleton--text" style="--skeleton-text-width: 40%"></span>
+                </div>
+              </div><div class="h-stack align-center gap-5 sm:gap-6">
+                <span class="skeleton skeleton--thumbnail"></span>
+
+                <div class="v-stack gap-3 w-full">
+                  <span class="skeleton skeleton--text" style="--skeleton-text-width: 20%"></span>
+                  <span class="skeleton skeleton--text" style="--skeleton-text-width: 80%"></span>
+                  <span class="skeleton skeleton--text" style="--skeleton-text-width: 40%"></span>
+                </div>
+              </div><div class="h-stack align-center gap-5 sm:gap-6">
+                <span class="skeleton skeleton--thumbnail"></span>
+
+                <div class="v-stack gap-3 w-full">
+                  <span class="skeleton skeleton--text" style="--skeleton-text-width: 20%"></span>
+                  <span class="skeleton skeleton--text" style="--skeleton-text-width: 80%"></span>
+                  <span class="skeleton skeleton--text" style="--skeleton-text-width: 40%"></span>
+                </div>
+              </div><div class="h-stack align-center gap-5 sm:gap-6">
+                <span class="skeleton skeleton--thumbnail"></span>
+
+                <div class="v-stack gap-3 w-full">
+                  <span class="skeleton skeleton--text" style="--skeleton-text-width: 20%"></span>
+                  <span class="skeleton skeleton--text" style="--skeleton-text-width: 80%"></span>
+                  <span class="skeleton skeleton--text" style="--skeleton-text-width: 40%"></span>
+                </div>
+              </div></div>
+        </div></div>
+    </predictive-search>
+  </form>
+</search-drawer>
+
+</div>
+<!-- END sections: overlay-group --><main role="main" id="main" class="anchor">
+      <section id="shopify-section-template--28692745060663__main" class="shopify-section shopify-section--order-tracking"><style>
+  #shopify-section-template--28692745060663__main .order-tracking {
+    max-width: 560px;
+    margin-inline: auto;
+    display: grid;
+    gap: 1.25rem;
+    text-align: center;
+  }
+  #shopify-section-template--28692745060663__main .order-tracking__form {
+    display: grid;
+    gap: 1rem;
+    margin-block-start: 0.5rem;
+    text-align: start;
+  }
+  #shopify-section-template--28692745060663__main .order-tracking__error {
+    color: rgb(var(--error-text, 222 42 42));
+    font-size: 0.875rem;
+  }
+  #shopify-section-template--28692745060663__main .order-tracking__help {
+    opacity: 0.7;
+    font-size: 0.875rem;
+    text-align: center;
+  }
+  #shopify-section-template--28692745060663__main .order-tracking__modes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem 1.5rem;
+    border: 0;
+    padding: 0;
+    margin: 0;
+  }
+  #shopify-section-template--28692745060663__main .order-tracking__legend {
+    float: left;
+    padding: 0;
+    font-weight: bold;
+  }
+  #shopify-section-template--28692745060663__main .order-tracking__mode {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+  }
+  #shopify-section-template--28692745060663__main .order-tracking__mode input {
+    accent-color: rgb(var(--text-color));
+    width: 1.1rem;
+    height: 1.1rem;
+    margin: 0;
+  }
+</style>
+
+<div class="section   section-blends section-full">
+  <div class="order-tracking"><h1 class="h2" >Track Your Order</h1><div class="prose" ><p>Enter your Order ID or AWB number to see the latest status of your Carlington order.</p></div><form
+            id="order-tracking-form"
+            class="order-tracking__form"
+            data-tracking-url="https://carlington.shiprocket.co/tracking"
+            novalidate
+            
+          >
+            <fieldset class="order-tracking__modes">
+              <legend class="order-tracking__legend">Search by:</legend>
+              <label class="order-tracking__mode">
+                <input type="radio" name="mode" value="order" data-label="Order ID (e.g. OD12345)" data-error="Please enter your Order ID." checked>
+                <span>Order ID</span>
+              </label>
+              <label class="order-tracking__mode">
+                <input type="radio" name="mode" value="awb" data-label="AWB / Tracking number" data-error="Please enter your AWB number.">
+                <span>AWB</span>
+              </label>
+            </fieldset>
+            <div class="order-tracking__field"><div class="form-control" ><input id="input-template--28692745060663__main--tracking_value" class="input is-floating" type="text"  name="tracking_value" placeholder=" " 
+  
+  
+  
+  
+  autocomplete="off"
+  autocapitalize="characters"
+  enterkeyhint="search"
+  required
+><label for="input-template--28692745060663__main--tracking_value" class="floating-label">Order ID (e.g. OD12345)</label></div></div>
+            <p class="order-tracking__error" role="alert" hidden></p>
+<button type="submit" class="button button--lg w-full"
+  
+  
+  
+  
+  
+  
+  
+  is="custom-button"
+ >Track Order</button><p class="order-tracking__help">You will find your Order ID and AWB number in the email, SMS or WhatsApp we sent you.</p></form>
+
+          <script>
+            (function () {
+              var form = document.getElementById('order-tracking-form');
+              if (!form) return;
+              var input = form.querySelector('[name="tracking_value"]');
+              var label = form.querySelector('.order-tracking__field label');
+              var error = form.querySelector('.order-tracking__error');
+              function current() { return form.querySelector('[name="mode"]:checked'); }
+              window.addEventListener('pageshow', function () {
+                form.querySelectorAll('[aria-busy]').forEach(function (el) { el.removeAttribute('aria-busy'); });
+              });
+              form.querySelectorAll('[name="mode"]').forEach(function (radio) {
+                radio.addEventListener('change', function () {
+                  if (label) label.textContent = radio.getAttribute('data-label');
+                  error.hidden = true;
+                  input.focus();
+                });
+              });
+              form.addEventListener('submit', function (event) {
+                event.preventDefault();
+                var mode = current();
+                var value = (input.value || '').trim().replace(/^#/, '');
+                if (!value) {
+                  error.textContent = mode.getAttribute('data-error');
+                  error.hidden = false;
+                  input.focus();
+                  return;
+                }
+                error.hidden = true;
+                var base = form.getAttribute('data-tracking-url').replace(/\/+$/, '');
+                var url = mode.value === 'order'
+                  ? base + '/order/' + encodeURIComponent(value)
+                  : base + '/' + encodeURIComponent(value);
+                window.location.href = url;
+              });
+            })();
+          </script></div>
+</div>
+
+
+</section><section id="shopify-section-template--28692745060663__best_sellers" class="shopify-section shopify-section--featured-collection"><style>
+  #shopify-section-template--28692745060663__best_sellers {
+    --section-background-hash: 0;
+  }
+
+  #shopify-section-template--28692745060663__best_sellers + * {
+    --previous-section-background-hash: 0;
+  }</style><style>#shopify-section-template--28692745060663__best_sellers .product-list {
+    --product-list-gap: var(--product-list-row-gap) var(--product-list-column-gap);
+    --product-list-items-per-row: 2;
+    --product-list-carousel-item-width: 74vw;
+    --product-list-grid: auto / auto-flow var(--product-list-carousel-item-width);
+  }
+
+  @media screen and (min-width: 700px) {
+    #shopify-section-template--28692745060663__best_sellers .product-list {
+      --product-list-gap: var(--product-list-row-gap) var(--product-list-column-gap);
+      --product-list-items-per-row: 2;
+      --product-list-carousel-item-width: 36vw;
+    }
+  }
+
+  @media screen and (min-width: 1000px) {
+    #shopify-section-template--28692745060663__best_sellers .product-list {
+      --product-list-items-per-row: 4;
+      --product-list-carousel-item-width: calc(var(--container-inner-width) / 4 - (var(--product-list-column-gap) / 4 * 3));
+    }
+  }
+</style>
+
+<div class="section   section-blends section-full">
+  <div class="section-stack">
+  <section-header class="section-header "><div class="prose"><h2 class="h2" >Our Best Sellers</h2></div><a href="/collections/best-sellers" class="text-with-icon group">
+        <span class="reversed-link">View all</span>
+        <span class="circle-chevron group-hover:colors"><svg role="presentation" focusable="false" width="5" height="8" class="icon icon-chevron-right-small reverse-icon" viewBox="0 0 5 8">
+        <path d="m.75 7 3-3-3-3" fill="none" stroke="currentColor" stroke-width="1.5"></path>
+      </svg></span>
+      </a></section-header><div class="scrollable-with-controls"><scroll-carousel selector="product-card" id="scroll-area-template--28692745060663__best_sellers" class="scroll-area bleed is-scrollable">
+        <reveal-items selector=".product-list > *">
+          <product-list class="product-list"><product-card handle="carlington-wrist-watch-ct-6010bb"  class="product-card product-card--blends  bg-custom text-custom"style="--background: 255 255 255; --text-color: 26 26 26;"><div class="product-card__badge-list" ><on-sale-badge  discount-mode="saving"  class="badge badge--on-sale">Save ₹ 3,000.00</on-sale-badge></div><div class="product-card__figure">
+      <a href="/products/carlington-wrist-watch-ct-6010bb" data-instant><img src="/cdn/shop/files/Carliongton_premium_black_analog_mens_s_watch_6010.jpg?v=1712816619&amp;width=1080" alt="Carliongton premium black analog mens&#39;s watch 6010" srcset="/cdn/shop/files/Carliongton_premium_black_analog_mens_s_watch_6010.jpg?v=1712816619&amp;width=200 200w, /cdn/shop/files/Carliongton_premium_black_analog_mens_s_watch_6010.jpg?v=1712816619&amp;width=300 300w, /cdn/shop/files/Carliongton_premium_black_analog_mens_s_watch_6010.jpg?v=1712816619&amp;width=400 400w, /cdn/shop/files/Carliongton_premium_black_analog_mens_s_watch_6010.jpg?v=1712816619&amp;width=500 500w, /cdn/shop/files/Carliongton_premium_black_analog_mens_s_watch_6010.jpg?v=1712816619&amp;width=600 600w, /cdn/shop/files/Carliongton_premium_black_analog_mens_s_watch_6010.jpg?v=1712816619&amp;width=700 700w, /cdn/shop/files/Carliongton_premium_black_analog_mens_s_watch_6010.jpg?v=1712816619&amp;width=800 800w, /cdn/shop/files/Carliongton_premium_black_analog_mens_s_watch_6010.jpg?v=1712816619&amp;width=1000 1000w" width="1080" height="1080" loading="lazy" sizes="(max-width: 699px) 74vw, (max-width: 999px) 38vw, calc(min(100vw - 96px, 1600px) / 4 - (24px / 4 * 3))" class="product-card__image product-card__image--primary  aspect-natural"></a>
+
+      
+    </div><div class="product-card__info "><div class="v-stack gap-0.5 w-full "><span class="product-card__title"><a href="/products/carlington-wrist-watch-ct-6010bb" class="bold" data-instant>Premium Series Men Analog Black Dial Stainless Steel Casual & Formal Watch CT_6010</a></span><price-list  class="price-list  " ><sale-price class="text-on-sale">
+        <span class="sr-only">Sale price</span>₹ 999.00</sale-price>
+
+      <compare-at-price class="text-subdued line-through">
+        <span class="sr-only">Regular price</span>₹ 3,999.00</compare-at-price></price-list></div><div class="product-card__quick-buy"><form method="post" action="/cart/add" id="product_form_8313960235319" accept-charset="UTF-8" class="shopify-product-form" enctype="multipart/form-data" is="product-form"><input type="hidden" name="form_type" value="product" /><input type="hidden" name="utf8" value="✓" /><input type="hidden" name="id" value="45293824672055">
+
+              <div class="pointer-fine:hidden store" style="display: none;">
+                <button type="submit" is="custom-button" class="product-card__mobile-quick-buy-button" aria-label="Add To Cart"><svg role="presentation" fill="none" stroke-width="2" focusable="false" width="16" height="14" class="icon icon-quick-buy-cart" viewBox="0 0 16 14">
+        <path d="M7.75 4.75H2.283a1 1 0 0 0-.97 1.244l1.574 6.25a1 1 0 0 0 .97.756h7.787a1 1 0 0 0 .97-.756l1.573-6.25a1 1 0 0 0-.97-1.244H7.75Zm0 0V1" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg></button>
+              </div>
+
+               <div class="pointer-coarse:hidden" style="display: block;">
+<button type="submit" class="button"
+  
+  
+  
+  
+  
+  
+  
+  is="custom-button"
+ >Add To Cart</button></div><input type="hidden" name="product-id" value="8313960235319" /><input type="hidden" name="section-id" value="template--28692745060663__best_sellers" /></form></div></div>
+  
+</product-card>
+<style>
+  /* Add to cart btn */
+  .product-card__quick-buy
+  {
+  opacity: 1;
+  position: relative;
+  visibility: visible;
+  top: 0;
+  right: 0!important;
+  }
+  .product-card__info
+  {
+  align-content: space-between;}
+/* End */</style><product-card handle="carlington-endurance-analog-digital-sports-watch-for-men-and-boys-ct-9140-teal"  class="product-card product-card--blends  bg-custom text-custom"style="--background: 255 255 255; --text-color: 26 26 26;"><div class="product-card__badge-list" ><on-sale-badge  discount-mode="saving"  class="badge badge--on-sale">Save ₹ 2,000.00</on-sale-badge></div><div class="product-card__figure">
+      <a href="/products/carlington-endurance-analog-digital-sports-watch-for-men-and-boys-ct-9140-teal" data-instant><img src="/cdn/shop/files/1_70c545a1-5a6e-435f-a26b-e5dbcfe0cf5e.jpg?v=1737030417&amp;width=1704" alt="Endurance Series Men Analog-Digital Black Dial Silicone Strap Sports Watch CT_9140" srcset="/cdn/shop/files/1_70c545a1-5a6e-435f-a26b-e5dbcfe0cf5e.jpg?v=1737030417&amp;width=200 200w, /cdn/shop/files/1_70c545a1-5a6e-435f-a26b-e5dbcfe0cf5e.jpg?v=1737030417&amp;width=300 300w, /cdn/shop/files/1_70c545a1-5a6e-435f-a26b-e5dbcfe0cf5e.jpg?v=1737030417&amp;width=400 400w, /cdn/shop/files/1_70c545a1-5a6e-435f-a26b-e5dbcfe0cf5e.jpg?v=1737030417&amp;width=500 500w, /cdn/shop/files/1_70c545a1-5a6e-435f-a26b-e5dbcfe0cf5e.jpg?v=1737030417&amp;width=600 600w, /cdn/shop/files/1_70c545a1-5a6e-435f-a26b-e5dbcfe0cf5e.jpg?v=1737030417&amp;width=700 700w, /cdn/shop/files/1_70c545a1-5a6e-435f-a26b-e5dbcfe0cf5e.jpg?v=1737030417&amp;width=800 800w, /cdn/shop/files/1_70c545a1-5a6e-435f-a26b-e5dbcfe0cf5e.jpg?v=1737030417&amp;width=1000 1000w, /cdn/shop/files/1_70c545a1-5a6e-435f-a26b-e5dbcfe0cf5e.jpg?v=1737030417&amp;width=1200 1200w, /cdn/shop/files/1_70c545a1-5a6e-435f-a26b-e5dbcfe0cf5e.jpg?v=1737030417&amp;width=1400 1400w, /cdn/shop/files/1_70c545a1-5a6e-435f-a26b-e5dbcfe0cf5e.jpg?v=1737030417&amp;width=1600 1600w" width="1704" height="1704" loading="lazy" sizes="(max-width: 699px) 74vw, (max-width: 999px) 38vw, calc(min(100vw - 96px, 1600px) / 4 - (24px / 4 * 3))" class="product-card__image product-card__image--primary  aspect-natural"></a>
+
+      
+    </div><div class="product-card__info "><div class="v-stack gap-0.5 w-full "><span class="product-card__title"><a href="/products/carlington-endurance-analog-digital-sports-watch-for-men-and-boys-ct-9140-teal" class="bold" data-instant>Endurance Series Men Analog-Digital Black Dial Silicone Strap Sports Watch CT_9140</a></span><price-list  class="price-list  " ><sale-price class="text-on-sale">
+        <span class="sr-only">Sale price</span>₹ 999.00</sale-price>
+
+      <compare-at-price class="text-subdued line-through">
+        <span class="sr-only">Regular price</span>₹ 2,999.00</compare-at-price></price-list></div><div class="product-card__quick-buy"><form method="post" action="/cart/add" id="product_form_10027172167991" accept-charset="UTF-8" class="shopify-product-form" enctype="multipart/form-data" is="product-form"><input type="hidden" name="form_type" value="product" /><input type="hidden" name="utf8" value="✓" /><input type="hidden" name="id" value="50177723138359">
+
+              <div class="pointer-fine:hidden store" style="display: none;">
+                <button type="submit" is="custom-button" class="product-card__mobile-quick-buy-button" aria-label="Add To Cart"><svg role="presentation" fill="none" stroke-width="2" focusable="false" width="16" height="14" class="icon icon-quick-buy-cart" viewBox="0 0 16 14">
+        <path d="M7.75 4.75H2.283a1 1 0 0 0-.97 1.244l1.574 6.25a1 1 0 0 0 .97.756h7.787a1 1 0 0 0 .97-.756l1.573-6.25a1 1 0 0 0-.97-1.244H7.75Zm0 0V1" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg></button>
+              </div>
+
+               <div class="pointer-coarse:hidden" style="display: block;">
+<button type="submit" class="button"
+  
+  
+  
+  
+  
+  
+  
+  is="custom-button"
+ >Add To Cart</button></div><input type="hidden" name="product-id" value="10027172167991" /><input type="hidden" name="section-id" value="template--28692745060663__best_sellers" /></form></div></div>
+  
+</product-card>
+<style>
+  /* Add to cart btn */
+  .product-card__quick-buy
+  {
+  opacity: 1;
+  position: relative;
+  visibility: visible;
+  top: 0;
+  right: 0!important;
+  }
+  .product-card__info
+  {
+  align-content: space-between;}
+/* End */</style><product-card handle="carlington-endurance-analog-digital-sports-watch-for-men-and-boys-ct-9140-black"  class="product-card product-card--blends  bg-custom text-custom"style="--background: 255 255 255; --text-color: 26 26 26;"><div class="product-card__badge-list" ><on-sale-badge  discount-mode="saving"  class="badge badge--on-sale">Save ₹ 2,000.00</on-sale-badge></div><div class="product-card__figure">
+      <a href="/products/carlington-endurance-analog-digital-sports-watch-for-men-and-boys-ct-9140-black" data-instant><img src="/cdn/shop/files/1_77e3aa8d-c883-4ccf-b840-8487308ed7be.jpg?v=1735201567&amp;width=2700" alt="Endurance Series Men Analog-Digital Black Dial Silicone Strap Sports Watch CT_9140" srcset="/cdn/shop/files/1_77e3aa8d-c883-4ccf-b840-8487308ed7be.jpg?v=1735201567&amp;width=200 200w, /cdn/shop/files/1_77e3aa8d-c883-4ccf-b840-8487308ed7be.jpg?v=1735201567&amp;width=300 300w, /cdn/shop/files/1_77e3aa8d-c883-4ccf-b840-8487308ed7be.jpg?v=1735201567&amp;width=400 400w, /cdn/shop/files/1_77e3aa8d-c883-4ccf-b840-8487308ed7be.jpg?v=1735201567&amp;width=500 500w, /cdn/shop/files/1_77e3aa8d-c883-4ccf-b840-8487308ed7be.jpg?v=1735201567&amp;width=600 600w, /cdn/shop/files/1_77e3aa8d-c883-4ccf-b840-8487308ed7be.jpg?v=1735201567&amp;width=700 700w, /cdn/shop/files/1_77e3aa8d-c883-4ccf-b840-8487308ed7be.jpg?v=1735201567&amp;width=800 800w, /cdn/shop/files/1_77e3aa8d-c883-4ccf-b840-8487308ed7be.jpg?v=1735201567&amp;width=1000 1000w, /cdn/shop/files/1_77e3aa8d-c883-4ccf-b840-8487308ed7be.jpg?v=1735201567&amp;width=1200 1200w, /cdn/shop/files/1_77e3aa8d-c883-4ccf-b840-8487308ed7be.jpg?v=1735201567&amp;width=1400 1400w, /cdn/shop/files/1_77e3aa8d-c883-4ccf-b840-8487308ed7be.jpg?v=1735201567&amp;width=1600 1600w, /cdn/shop/files/1_77e3aa8d-c883-4ccf-b840-8487308ed7be.jpg?v=1735201567&amp;width=1800 1800w" width="2700" height="2700" loading="lazy" sizes="(max-width: 699px) 74vw, (max-width: 999px) 38vw, calc(min(100vw - 96px, 1600px) / 4 - (24px / 4 * 3))" class="product-card__image product-card__image--primary  aspect-natural"></a>
+
+      
+    </div><div class="product-card__info "><div class="v-stack gap-0.5 w-full "><span class="product-card__title"><a href="/products/carlington-endurance-analog-digital-sports-watch-for-men-and-boys-ct-9140-black" class="bold" data-instant>Endurance Series Men Analog-Digital Black Dial Silicone Strap Sports Watch CT_9140</a></span><price-list  class="price-list  " ><sale-price class="text-on-sale">
+        <span class="sr-only">Sale price</span>₹ 999.00</sale-price>
+
+      <compare-at-price class="text-subdued line-through">
+        <span class="sr-only">Regular price</span>₹ 2,999.00</compare-at-price></price-list></div><div class="product-card__quick-buy"><form method="post" action="/cart/add" id="product_form_9997163856183" accept-charset="UTF-8" class="shopify-product-form" enctype="multipart/form-data" is="product-form"><input type="hidden" name="form_type" value="product" /><input type="hidden" name="utf8" value="✓" /><input type="hidden" name="id" value="50097129423159">
+
+              <div class="pointer-fine:hidden store" style="display: none;">
+                <button type="submit" is="custom-button" class="product-card__mobile-quick-buy-button" aria-label="Add To Cart"><svg role="presentation" fill="none" stroke-width="2" focusable="false" width="16" height="14" class="icon icon-quick-buy-cart" viewBox="0 0 16 14">
+        <path d="M7.75 4.75H2.283a1 1 0 0 0-.97 1.244l1.574 6.25a1 1 0 0 0 .97.756h7.787a1 1 0 0 0 .97-.756l1.573-6.25a1 1 0 0 0-.97-1.244H7.75Zm0 0V1" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg></button>
+              </div>
+
+               <div class="pointer-coarse:hidden" style="display: block;">
+<button type="submit" class="button"
+  
+  
+  
+  
+  
+  
+  
+  is="custom-button"
+ >Add To Cart</button></div><input type="hidden" name="product-id" value="9997163856183" /><input type="hidden" name="section-id" value="template--28692745060663__best_sellers" /></form></div></div>
+  
+</product-card>
+<style>
+  /* Add to cart btn */
+  .product-card__quick-buy
+  {
+  opacity: 1;
+  position: relative;
+  visibility: visible;
+  top: 0;
+  right: 0!important;
+  }
+  .product-card__info
+  {
+  align-content: space-between;}
+/* End */</style><product-card handle="carlington-digital-sports-watch-9134"  class="product-card product-card--blends  bg-custom text-custom"style="--background: 255 255 255; --text-color: 26 26 26;"><div class="product-card__badge-list" ><on-sale-badge  discount-mode="saving"  class="badge badge--on-sale">Save ₹ 2,000.00</on-sale-badge></div><div class="product-card__figure">
+      <a href="/products/carlington-digital-sports-watch-9134" data-instant><img src="/cdn/shop/files/1_911645ad-a846-4cb3-a4cc-fcaff60746da.jpg?v=1737370374&amp;width=2700" alt="Carlington Digital Sports Watch - 9133" srcset="/cdn/shop/files/1_911645ad-a846-4cb3-a4cc-fcaff60746da.jpg?v=1737370374&amp;width=200 200w, /cdn/shop/files/1_911645ad-a846-4cb3-a4cc-fcaff60746da.jpg?v=1737370374&amp;width=300 300w, /cdn/shop/files/1_911645ad-a846-4cb3-a4cc-fcaff60746da.jpg?v=1737370374&amp;width=400 400w, /cdn/shop/files/1_911645ad-a846-4cb3-a4cc-fcaff60746da.jpg?v=1737370374&amp;width=500 500w, /cdn/shop/files/1_911645ad-a846-4cb3-a4cc-fcaff60746da.jpg?v=1737370374&amp;width=600 600w, /cdn/shop/files/1_911645ad-a846-4cb3-a4cc-fcaff60746da.jpg?v=1737370374&amp;width=700 700w, /cdn/shop/files/1_911645ad-a846-4cb3-a4cc-fcaff60746da.jpg?v=1737370374&amp;width=800 800w, /cdn/shop/files/1_911645ad-a846-4cb3-a4cc-fcaff60746da.jpg?v=1737370374&amp;width=1000 1000w, /cdn/shop/files/1_911645ad-a846-4cb3-a4cc-fcaff60746da.jpg?v=1737370374&amp;width=1200 1200w, /cdn/shop/files/1_911645ad-a846-4cb3-a4cc-fcaff60746da.jpg?v=1737370374&amp;width=1400 1400w, /cdn/shop/files/1_911645ad-a846-4cb3-a4cc-fcaff60746da.jpg?v=1737370374&amp;width=1600 1600w, /cdn/shop/files/1_911645ad-a846-4cb3-a4cc-fcaff60746da.jpg?v=1737370374&amp;width=1800 1800w" width="2700" height="2700" loading="lazy" sizes="(max-width: 699px) 74vw, (max-width: 999px) 38vw, calc(min(100vw - 96px, 1600px) / 4 - (24px / 4 * 3))" class="product-card__image product-card__image--primary  aspect-natural"></a>
+
+      
+    </div><div class="product-card__info "><div class="v-stack gap-0.5 w-full "><span class="product-card__title"><a href="/products/carlington-digital-sports-watch-9134" class="bold" data-instant>Carlington Digital Sports Watch - 9133</a></span><price-list  class="price-list  " ><sale-price class="text-on-sale">
+        <span class="sr-only">Sale price</span>₹ 999.00</sale-price>
+
+      <compare-at-price class="text-subdued line-through">
+        <span class="sr-only">Regular price</span>₹ 2,999.00</compare-at-price></price-list></div><div class="product-card__quick-buy"><form method="post" action="/cart/add" id="product_form_10032667853111" accept-charset="UTF-8" class="shopify-product-form" enctype="multipart/form-data" is="product-form"><input type="hidden" name="form_type" value="product" /><input type="hidden" name="utf8" value="✓" /><input type="hidden" name="id" value="50192224289079">
+
+              <div class="pointer-fine:hidden store" style="display: none;">
+                <button type="submit" is="custom-button" class="product-card__mobile-quick-buy-button" aria-label="Add To Cart"><svg role="presentation" fill="none" stroke-width="2" focusable="false" width="16" height="14" class="icon icon-quick-buy-cart" viewBox="0 0 16 14">
+        <path d="M7.75 4.75H2.283a1 1 0 0 0-.97 1.244l1.574 6.25a1 1 0 0 0 .97.756h7.787a1 1 0 0 0 .97-.756l1.573-6.25a1 1 0 0 0-.97-1.244H7.75Zm0 0V1" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg></button>
+              </div>
+
+               <div class="pointer-coarse:hidden" style="display: block;">
+<button type="submit" class="button"
+  
+  
+  
+  
+  
+  
+  
+  is="custom-button"
+ >Add To Cart</button></div><input type="hidden" name="product-id" value="10032667853111" /><input type="hidden" name="section-id" value="template--28692745060663__best_sellers" /></form></div></div>
+  
+</product-card>
+<style>
+  /* Add to cart btn */
+  .product-card__quick-buy
+  {
+  opacity: 1;
+  position: relative;
+  visibility: visible;
+  top: 0;
+  right: 0!important;
+  }
+  .product-card__info
+  {
+  align-content: space-between;}
+/* End */</style><product-card handle="carlington-digital-sports-watch-9136"  class="product-card product-card--blends  bg-custom text-custom"style="--background: 255 255 255; --text-color: 26 26 26;"><div class="product-card__badge-list" ><on-sale-badge  discount-mode="saving"  class="badge badge--on-sale">Save ₹ 2,000.00</on-sale-badge></div><div class="product-card__figure">
+      <a href="/products/carlington-digital-sports-watch-9136" data-instant><img src="/cdn/shop/files/1_b5d2892f-7d22-4d67-8f13-ed07bd531bd3.jpg?v=1737962128&amp;width=2700" alt="Carlington Digital Sports Watch - 9133" srcset="/cdn/shop/files/1_b5d2892f-7d22-4d67-8f13-ed07bd531bd3.jpg?v=1737962128&amp;width=200 200w, /cdn/shop/files/1_b5d2892f-7d22-4d67-8f13-ed07bd531bd3.jpg?v=1737962128&amp;width=300 300w, /cdn/shop/files/1_b5d2892f-7d22-4d67-8f13-ed07bd531bd3.jpg?v=1737962128&amp;width=400 400w, /cdn/shop/files/1_b5d2892f-7d22-4d67-8f13-ed07bd531bd3.jpg?v=1737962128&amp;width=500 500w, /cdn/shop/files/1_b5d2892f-7d22-4d67-8f13-ed07bd531bd3.jpg?v=1737962128&amp;width=600 600w, /cdn/shop/files/1_b5d2892f-7d22-4d67-8f13-ed07bd531bd3.jpg?v=1737962128&amp;width=700 700w, /cdn/shop/files/1_b5d2892f-7d22-4d67-8f13-ed07bd531bd3.jpg?v=1737962128&amp;width=800 800w, /cdn/shop/files/1_b5d2892f-7d22-4d67-8f13-ed07bd531bd3.jpg?v=1737962128&amp;width=1000 1000w, /cdn/shop/files/1_b5d2892f-7d22-4d67-8f13-ed07bd531bd3.jpg?v=1737962128&amp;width=1200 1200w, /cdn/shop/files/1_b5d2892f-7d22-4d67-8f13-ed07bd531bd3.jpg?v=1737962128&amp;width=1400 1400w, /cdn/shop/files/1_b5d2892f-7d22-4d67-8f13-ed07bd531bd3.jpg?v=1737962128&amp;width=1600 1600w, /cdn/shop/files/1_b5d2892f-7d22-4d67-8f13-ed07bd531bd3.jpg?v=1737962128&amp;width=1800 1800w" width="2700" height="2700" loading="lazy" sizes="(max-width: 699px) 74vw, (max-width: 999px) 38vw, calc(min(100vw - 96px, 1600px) / 4 - (24px / 4 * 3))" class="product-card__image product-card__image--primary  aspect-natural"></a>
+
+      
+    </div><div class="product-card__info "><div class="v-stack gap-0.5 w-full "><span class="product-card__title"><a href="/products/carlington-digital-sports-watch-9136" class="bold" data-instant>Carlington Digital Sports Watch - 9133</a></span><price-list  class="price-list  " ><sale-price class="text-on-sale">
+        <span class="sr-only">Sale price</span>₹ 999.00</sale-price>
+
+      <compare-at-price class="text-subdued line-through">
+        <span class="sr-only">Regular price</span>₹ 2,999.00</compare-at-price></price-list></div><div class="product-card__quick-buy"><form method="post" action="/cart/add" id="product_form_10039879762231" accept-charset="UTF-8" class="shopify-product-form" enctype="multipart/form-data" is="product-form"><input type="hidden" name="form_type" value="product" /><input type="hidden" name="utf8" value="✓" /><input type="hidden" name="id" value="50210744205623">
+
+              <div class="pointer-fine:hidden store" style="display: none;">
+                <button type="submit" is="custom-button" class="product-card__mobile-quick-buy-button" aria-label="Add To Cart"><svg role="presentation" fill="none" stroke-width="2" focusable="false" width="16" height="14" class="icon icon-quick-buy-cart" viewBox="0 0 16 14">
+        <path d="M7.75 4.75H2.283a1 1 0 0 0-.97 1.244l1.574 6.25a1 1 0 0 0 .97.756h7.787a1 1 0 0 0 .97-.756l1.573-6.25a1 1 0 0 0-.97-1.244H7.75Zm0 0V1" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg></button>
+              </div>
+
+               <div class="pointer-coarse:hidden" style="display: block;">
+<button type="submit" class="button"
+  
+  
+  
+  
+  
+  
+  
+  is="custom-button"
+ >Add To Cart</button></div><input type="hidden" name="product-id" value="10039879762231" /><input type="hidden" name="section-id" value="template--28692745060663__best_sellers" /></form></div></div>
+  
+</product-card>
+<style>
+  /* Add to cart btn */
+  .product-card__quick-buy
+  {
+  opacity: 1;
+  position: relative;
+  visibility: visible;
+  top: 0;
+  right: 0!important;
+  }
+  .product-card__info
+  {
+  align-content: space-between;}
+/* End */</style><product-card handle="carlington-analog-digital-sports-watch-9107"  class="product-card product-card--blends  bg-custom text-custom"style="--background: 255 255 255; --text-color: 26 26 26;"><div class="product-card__badge-list" ><on-sale-badge  discount-mode="saving"  class="badge badge--on-sale">Save ₹ 6,000.00</on-sale-badge></div><div class="product-card__figure">
+      <a href="/products/carlington-analog-digital-sports-watch-9107" data-instant><img src="/cdn/shop/files/1_d861ba03-5891-4e1d-bb37-544ecd180710.jpg?v=1795001811&amp;width=2700" alt="Endurace 9107 Teal Analog Digital Sports Watch" srcset="/cdn/shop/files/1_d861ba03-5891-4e1d-bb37-544ecd180710.jpg?v=1795001811&amp;width=200 200w, /cdn/shop/files/1_d861ba03-5891-4e1d-bb37-544ecd180710.jpg?v=1795001811&amp;width=300 300w, /cdn/shop/files/1_d861ba03-5891-4e1d-bb37-544ecd180710.jpg?v=1795001811&amp;width=400 400w, /cdn/shop/files/1_d861ba03-5891-4e1d-bb37-544ecd180710.jpg?v=1795001811&amp;width=500 500w, /cdn/shop/files/1_d861ba03-5891-4e1d-bb37-544ecd180710.jpg?v=1795001811&amp;width=600 600w, /cdn/shop/files/1_d861ba03-5891-4e1d-bb37-544ecd180710.jpg?v=1795001811&amp;width=700 700w, /cdn/shop/files/1_d861ba03-5891-4e1d-bb37-544ecd180710.jpg?v=1795001811&amp;width=800 800w, /cdn/shop/files/1_d861ba03-5891-4e1d-bb37-544ecd180710.jpg?v=1795001811&amp;width=1000 1000w, /cdn/shop/files/1_d861ba03-5891-4e1d-bb37-544ecd180710.jpg?v=1795001811&amp;width=1200 1200w, /cdn/shop/files/1_d861ba03-5891-4e1d-bb37-544ecd180710.jpg?v=1795001811&amp;width=1400 1400w, /cdn/shop/files/1_d861ba03-5891-4e1d-bb37-544ecd180710.jpg?v=1795001811&amp;width=1600 1600w, /cdn/shop/files/1_d861ba03-5891-4e1d-bb37-544ecd180710.jpg?v=1795001811&amp;width=1800 1800w" width="2700" height="2700" loading="lazy" sizes="(max-width: 699px) 74vw, (max-width: 999px) 38vw, calc(min(100vw - 96px, 1600px) / 4 - (24px / 4 * 3))" class="product-card__image product-card__image--primary  aspect-natural"></a>
+
+      
+    </div><div class="product-card__info "><div class="v-stack gap-0.5 w-full "><span class="product-card__title"><a href="/products/carlington-analog-digital-sports-watch-9107" class="bold" data-instant>Endurace 9107 Teal Analog Digital Sports Watch</a></span><price-list  class="price-list  " ><sale-price class="text-on-sale">
+        <span class="sr-only">Sale price</span>₹ 999.00</sale-price>
+
+      <compare-at-price class="text-subdued line-through">
+        <span class="sr-only">Regular price</span>₹ 6,999.00</compare-at-price></price-list></div><div class="product-card__quick-buy"><form method="post" action="/cart/add" id="product_form_8710702301495" accept-charset="UTF-8" class="shopify-product-form" enctype="multipart/form-data" is="product-form"><input type="hidden" name="form_type" value="product" /><input type="hidden" name="utf8" value="✓" /><input type="hidden" name="id" value="46824145912119">
+
+              <div class="pointer-fine:hidden store" style="display: none;">
+                <button type="submit" is="custom-button" class="product-card__mobile-quick-buy-button" aria-label="Add To Cart"><svg role="presentation" fill="none" stroke-width="2" focusable="false" width="16" height="14" class="icon icon-quick-buy-cart" viewBox="0 0 16 14">
+        <path d="M7.75 4.75H2.283a1 1 0 0 0-.97 1.244l1.574 6.25a1 1 0 0 0 .97.756h7.787a1 1 0 0 0 .97-.756l1.573-6.25a1 1 0 0 0-.97-1.244H7.75Zm0 0V1" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg></button>
+              </div>
+
+               <div class="pointer-coarse:hidden" style="display: block;">
+<button type="submit" class="button"
+  
+  
+  
+  
+  
+  
+  
+  is="custom-button"
+ >Add To Cart</button></div><input type="hidden" name="product-id" value="8710702301495" /><input type="hidden" name="section-id" value="template--28692745060663__best_sellers" /></form></div></div>
+  
+</product-card>
+<style>
+  /* Add to cart btn */
+  .product-card__quick-buy
+  {
+  opacity: 1;
+  position: relative;
+  visibility: visible;
+  top: 0;
+  right: 0!important;
+  }
+  .product-card__info
+  {
+  align-content: space-between;}
+/* End */</style><product-card handle="endurace-9107-steel-analog-digital-sports-watch"  class="product-card product-card--blends  bg-custom text-custom"style="--background: 255 255 255; --text-color: 26 26 26;"><div class="product-card__badge-list" ><on-sale-badge  discount-mode="saving"  class="badge badge--on-sale">Save ₹ 6,000.00</on-sale-badge></div><div class="product-card__figure">
+      <a href="/products/endurace-9107-steel-analog-digital-sports-watch" data-instant><img src="/cdn/shop/files/1_7bd6009d-a261-4087-9e28-807f052b6964.jpg?v=1741154668&amp;width=2700" alt="Endurance Series Men Analog-Digital Black Dial Stainless Steel Strap Sports Watch CT_9107" srcset="/cdn/shop/files/1_7bd6009d-a261-4087-9e28-807f052b6964.jpg?v=1741154668&amp;width=200 200w, /cdn/shop/files/1_7bd6009d-a261-4087-9e28-807f052b6964.jpg?v=1741154668&amp;width=300 300w, /cdn/shop/files/1_7bd6009d-a261-4087-9e28-807f052b6964.jpg?v=1741154668&amp;width=400 400w, /cdn/shop/files/1_7bd6009d-a261-4087-9e28-807f052b6964.jpg?v=1741154668&amp;width=500 500w, /cdn/shop/files/1_7bd6009d-a261-4087-9e28-807f052b6964.jpg?v=1741154668&amp;width=600 600w, /cdn/shop/files/1_7bd6009d-a261-4087-9e28-807f052b6964.jpg?v=1741154668&amp;width=700 700w, /cdn/shop/files/1_7bd6009d-a261-4087-9e28-807f052b6964.jpg?v=1741154668&amp;width=800 800w, /cdn/shop/files/1_7bd6009d-a261-4087-9e28-807f052b6964.jpg?v=1741154668&amp;width=1000 1000w, /cdn/shop/files/1_7bd6009d-a261-4087-9e28-807f052b6964.jpg?v=1741154668&amp;width=1200 1200w, /cdn/shop/files/1_7bd6009d-a261-4087-9e28-807f052b6964.jpg?v=1741154668&amp;width=1400 1400w, /cdn/shop/files/1_7bd6009d-a261-4087-9e28-807f052b6964.jpg?v=1741154668&amp;width=1600 1600w, /cdn/shop/files/1_7bd6009d-a261-4087-9e28-807f052b6964.jpg?v=1741154668&amp;width=1800 1800w" width="2700" height="2700" loading="lazy" sizes="(max-width: 699px) 74vw, (max-width: 999px) 38vw, calc(min(100vw - 96px, 1600px) / 4 - (24px / 4 * 3))" class="product-card__image product-card__image--primary  aspect-natural"></a>
+
+      
+    </div><div class="product-card__info "><div class="v-stack gap-0.5 w-full "><span class="product-card__title"><a href="/products/endurace-9107-steel-analog-digital-sports-watch" class="bold" data-instant>Endurance Series Men Analog-Digital Black Dial Stainless Steel Strap Sports Watch CT_9107</a></span><price-list  class="price-list  " ><sale-price class="text-on-sale">
+        <span class="sr-only">Sale price</span>₹ 999.00</sale-price>
+
+      <compare-at-price class="text-subdued line-through">
+        <span class="sr-only">Regular price</span>₹ 6,999.00</compare-at-price></price-list></div><div class="product-card__quick-buy"><form method="post" action="/cart/add" id="product_form_10083400778039" accept-charset="UTF-8" class="shopify-product-form" enctype="multipart/form-data" is="product-form"><input type="hidden" name="form_type" value="product" /><input type="hidden" name="utf8" value="✓" /><input type="hidden" name="id" value="50349786104119">
+
+              <div class="pointer-fine:hidden store" style="display: none;">
+                <button type="submit" is="custom-button" class="product-card__mobile-quick-buy-button" aria-label="Add To Cart"><svg role="presentation" fill="none" stroke-width="2" focusable="false" width="16" height="14" class="icon icon-quick-buy-cart" viewBox="0 0 16 14">
+        <path d="M7.75 4.75H2.283a1 1 0 0 0-.97 1.244l1.574 6.25a1 1 0 0 0 .97.756h7.787a1 1 0 0 0 .97-.756l1.573-6.25a1 1 0 0 0-.97-1.244H7.75Zm0 0V1" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg></button>
+              </div>
+
+               <div class="pointer-coarse:hidden" style="display: block;">
+<button type="submit" class="button"
+  
+  
+  
+  
+  
+  
+  
+  is="custom-button"
+ >Add To Cart</button></div><input type="hidden" name="product-id" value="10083400778039" /><input type="hidden" name="section-id" value="template--28692745060663__best_sellers" /></form></div></div>
+  
+</product-card>
+<style>
+  /* Add to cart btn */
+  .product-card__quick-buy
+  {
+  opacity: 1;
+  position: relative;
+  visibility: visible;
+  top: 0;
+  right: 0!important;
+  }
+  .product-card__info
+  {
+  align-content: space-between;}
+/* End */</style><product-card handle="carlington-legacy-series-analog-wrist-watches-with-chronograph-premium-leather-strap-for-men-ct-9999"  class="product-card product-card--blends  bg-custom text-custom"style="--background: 255 255 255; --text-color: 26 26 26;"><div class="product-card__badge-list" ><on-sale-badge  discount-mode="saving"  class="badge badge--on-sale">Save ₹ 3,301.00</on-sale-badge></div><div class="product-card__figure">
+      <a href="/products/carlington-legacy-series-analog-wrist-watches-with-chronograph-premium-leather-strap-for-men-ct-9999" data-instant><img src="/cdn/shop/files/1_b42b6f27-05c5-4099-8923-d3182ff62dd6.jpg?v=1744806417&amp;width=1080" alt="Carlington Legacy Series Analog Wrist Watches with Chronograph &amp; Premium Leather Strap for Men - CT 9999" srcset="/cdn/shop/files/1_b42b6f27-05c5-4099-8923-d3182ff62dd6.jpg?v=1744806417&amp;width=200 200w, /cdn/shop/files/1_b42b6f27-05c5-4099-8923-d3182ff62dd6.jpg?v=1744806417&amp;width=300 300w, /cdn/shop/files/1_b42b6f27-05c5-4099-8923-d3182ff62dd6.jpg?v=1744806417&amp;width=400 400w, /cdn/shop/files/1_b42b6f27-05c5-4099-8923-d3182ff62dd6.jpg?v=1744806417&amp;width=500 500w, /cdn/shop/files/1_b42b6f27-05c5-4099-8923-d3182ff62dd6.jpg?v=1744806417&amp;width=600 600w, /cdn/shop/files/1_b42b6f27-05c5-4099-8923-d3182ff62dd6.jpg?v=1744806417&amp;width=700 700w, /cdn/shop/files/1_b42b6f27-05c5-4099-8923-d3182ff62dd6.jpg?v=1744806417&amp;width=800 800w, /cdn/shop/files/1_b42b6f27-05c5-4099-8923-d3182ff62dd6.jpg?v=1744806417&amp;width=1000 1000w" width="1080" height="1080" loading="lazy" sizes="(max-width: 699px) 74vw, (max-width: 999px) 38vw, calc(min(100vw - 96px, 1600px) / 4 - (24px / 4 * 3))" class="product-card__image product-card__image--primary  aspect-natural"></a>
+
+      
+    </div><div class="product-card__info "><div class="v-stack gap-0.5 w-full "><span class="product-card__title"><a href="/products/carlington-legacy-series-analog-wrist-watches-with-chronograph-premium-leather-strap-for-men-ct-9999" class="bold" data-instant>Carlington Legacy Series Analog Wrist Watches with Chronograph & Premium Leather Strap for Men - CT 9999</a></span><price-list  class="price-list  " ><sale-price class="text-on-sale">
+        <span class="sr-only">Sale price</span>₹ 1,698.00</sale-price>
+
+      <compare-at-price class="text-subdued line-through">
+        <span class="sr-only">Regular price</span>₹ 4,999.00</compare-at-price></price-list></div><div class="product-card__quick-buy"><form method="post" action="/cart/add" id="product_form_10143852790071" accept-charset="UTF-8" class="shopify-product-form" enctype="multipart/form-data" is="product-form"><input type="hidden" name="form_type" value="product" /><input type="hidden" name="utf8" value="✓" /><input type="hidden" name="id" value="50504616378679">
+
+              <div class="pointer-fine:hidden store" style="display: none;">
+                <button type="submit" is="custom-button" class="product-card__mobile-quick-buy-button" aria-label="Add To Cart"><svg role="presentation" fill="none" stroke-width="2" focusable="false" width="16" height="14" class="icon icon-quick-buy-cart" viewBox="0 0 16 14">
+        <path d="M7.75 4.75H2.283a1 1 0 0 0-.97 1.244l1.574 6.25a1 1 0 0 0 .97.756h7.787a1 1 0 0 0 .97-.756l1.573-6.25a1 1 0 0 0-.97-1.244H7.75Zm0 0V1" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg></button>
+              </div>
+
+               <div class="pointer-coarse:hidden" style="display: block;">
+<button type="submit" class="button"
+  
+  
+  
+  
+  
+  
+  
+  is="custom-button"
+ >Add To Cart</button></div><input type="hidden" name="product-id" value="10143852790071" /><input type="hidden" name="section-id" value="template--28692745060663__best_sellers" /></form></div></div>
+  
+</product-card>
+<style>
+  /* Add to cart btn */
+  .product-card__quick-buy
+  {
+  opacity: 1;
+  position: relative;
+  visibility: visible;
+  top: 0;
+  right: 0!important;
+  }
+  .product-card__info
+  {
+  align-content: space-between;}
+/* End */</style><product-card handle="carlington-edurance-series-digital-analog-watch-9106"  class="product-card product-card--blends  bg-custom text-custom"style="--background: 255 255 255; --text-color: 26 26 26;"><div class="product-card__badge-list" ><on-sale-badge  discount-mode="saving"  class="badge badge--on-sale">Save ₹ 6,000.00</on-sale-badge></div><div class="product-card__figure">
+      <a href="/products/carlington-edurance-series-digital-analog-watch-9106" data-instant><img src="/cdn/shop/files/0.jpg?v=1748246860&amp;width=1080" alt="Endurance Series Men Analog-Digital Dial Black Silicone Strap Sports Watch CT_9105" srcset="/cdn/shop/files/0.jpg?v=1748246860&amp;width=200 200w, /cdn/shop/files/0.jpg?v=1748246860&amp;width=300 300w, /cdn/shop/files/0.jpg?v=1748246860&amp;width=400 400w, /cdn/shop/files/0.jpg?v=1748246860&amp;width=500 500w, /cdn/shop/files/0.jpg?v=1748246860&amp;width=600 600w, /cdn/shop/files/0.jpg?v=1748246860&amp;width=700 700w, /cdn/shop/files/0.jpg?v=1748246860&amp;width=800 800w, /cdn/shop/files/0.jpg?v=1748246860&amp;width=1000 1000w" width="1080" height="1080" loading="lazy" sizes="(max-width: 699px) 74vw, (max-width: 999px) 38vw, calc(min(100vw - 96px, 1600px) / 4 - (24px / 4 * 3))" class="product-card__image product-card__image--primary  aspect-natural"></a>
+
+      
+    </div><div class="product-card__info "><div class="v-stack gap-0.5 w-full "><span class="product-card__title"><a href="/products/carlington-edurance-series-digital-analog-watch-9106" class="bold" data-instant>Endurance Series Men Analog-Digital Dial Black Silicone Strap Sports Watch CT_9105</a></span><price-list  class="price-list  " ><sale-price class="text-on-sale">
+        <span class="sr-only">Sale price</span>₹ 999.00</sale-price>
+
+      <compare-at-price class="text-subdued line-through">
+        <span class="sr-only">Regular price</span>₹ 6,999.00</compare-at-price></price-list></div><div class="product-card__quick-buy"><form method="post" action="/cart/add" id="product_form_10189048086839" accept-charset="UTF-8" class="shopify-product-form" enctype="multipart/form-data" is="product-form"><input type="hidden" name="form_type" value="product" /><input type="hidden" name="utf8" value="✓" /><input type="hidden" name="id" value="50652095250743">
+
+              <div class="pointer-fine:hidden store" style="display: none;">
+                <button type="submit" is="custom-button" class="product-card__mobile-quick-buy-button" aria-label="Add To Cart"><svg role="presentation" fill="none" stroke-width="2" focusable="false" width="16" height="14" class="icon icon-quick-buy-cart" viewBox="0 0 16 14">
+        <path d="M7.75 4.75H2.283a1 1 0 0 0-.97 1.244l1.574 6.25a1 1 0 0 0 .97.756h7.787a1 1 0 0 0 .97-.756l1.573-6.25a1 1 0 0 0-.97-1.244H7.75Zm0 0V1" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg></button>
+              </div>
+
+               <div class="pointer-coarse:hidden" style="display: block;">
+<button type="submit" class="button"
+  
+  
+  
+  
+  
+  
+  
+  is="custom-button"
+ >Add To Cart</button></div><input type="hidden" name="product-id" value="10189048086839" /><input type="hidden" name="section-id" value="template--28692745060663__best_sellers" /></form></div></div>
+  
+</product-card>
+<style>
+  /* Add to cart btn */
+  .product-card__quick-buy
+  {
+  opacity: 1;
+  position: relative;
+  visibility: visible;
+  top: 0;
+  right: 0!important;
+  }
+  .product-card__info
+  {
+  align-content: space-between;}
+/* End */</style><product-card handle="carlington-legacy-series-analog-wrist-watches-with-chronograph-silicone-rubber-strap-for-men-ct-9999"  class="product-card product-card--blends  bg-custom text-custom"style="--background: 255 255 255; --text-color: 26 26 26;"><div class="product-card__badge-list" ><on-sale-badge  discount-mode="saving"  class="badge badge--on-sale">Save ₹ 3,301.00</on-sale-badge></div><div class="product-card__figure">
+      <a href="/products/carlington-legacy-series-analog-wrist-watches-with-chronograph-silicone-rubber-strap-for-men-ct-9999" data-instant><img src="/cdn/shop/files/1_2a41626f-2522-4782-af1c-536858d2399e.jpg?v=1744806202&amp;width=1080" alt="Carlington Legacy Series Analog Wrist Watches with Chronograph &amp; Silicone Rubber Strap for Men - CT 9999" srcset="/cdn/shop/files/1_2a41626f-2522-4782-af1c-536858d2399e.jpg?v=1744806202&amp;width=200 200w, /cdn/shop/files/1_2a41626f-2522-4782-af1c-536858d2399e.jpg?v=1744806202&amp;width=300 300w, /cdn/shop/files/1_2a41626f-2522-4782-af1c-536858d2399e.jpg?v=1744806202&amp;width=400 400w, /cdn/shop/files/1_2a41626f-2522-4782-af1c-536858d2399e.jpg?v=1744806202&amp;width=500 500w, /cdn/shop/files/1_2a41626f-2522-4782-af1c-536858d2399e.jpg?v=1744806202&amp;width=600 600w, /cdn/shop/files/1_2a41626f-2522-4782-af1c-536858d2399e.jpg?v=1744806202&amp;width=700 700w, /cdn/shop/files/1_2a41626f-2522-4782-af1c-536858d2399e.jpg?v=1744806202&amp;width=800 800w, /cdn/shop/files/1_2a41626f-2522-4782-af1c-536858d2399e.jpg?v=1744806202&amp;width=1000 1000w" width="1080" height="1080" loading="lazy" sizes="(max-width: 699px) 74vw, (max-width: 999px) 38vw, calc(min(100vw - 96px, 1600px) / 4 - (24px / 4 * 3))" class="product-card__image product-card__image--primary  aspect-natural"></a>
+
+      
+    </div><div class="product-card__info "><div class="v-stack gap-0.5 w-full "><span class="product-card__title"><a href="/products/carlington-legacy-series-analog-wrist-watches-with-chronograph-silicone-rubber-strap-for-men-ct-9999" class="bold" data-instant>Carlington Legacy Series Analog Wrist Watches with Chronograph & Silicone Rubber Strap for Men - CT 9999</a></span><price-list  class="price-list  " ><sale-price class="text-on-sale">
+        <span class="sr-only">Sale price</span>₹ 1,698.00</sale-price>
+
+      <compare-at-price class="text-subdued line-through">
+        <span class="sr-only">Regular price</span>₹ 4,999.00</compare-at-price></price-list></div><div class="product-card__quick-buy"><form method="post" action="/cart/add" id="product_form_10143851118903" accept-charset="UTF-8" class="shopify-product-form" enctype="multipart/form-data" is="product-form"><input type="hidden" name="form_type" value="product" /><input type="hidden" name="utf8" value="✓" /><input type="hidden" name="id" value="50504608940343">
+
+              <div class="pointer-fine:hidden store" style="display: none;">
+                <button type="submit" is="custom-button" class="product-card__mobile-quick-buy-button" aria-label="Add To Cart"><svg role="presentation" fill="none" stroke-width="2" focusable="false" width="16" height="14" class="icon icon-quick-buy-cart" viewBox="0 0 16 14">
+        <path d="M7.75 4.75H2.283a1 1 0 0 0-.97 1.244l1.574 6.25a1 1 0 0 0 .97.756h7.787a1 1 0 0 0 .97-.756l1.573-6.25a1 1 0 0 0-.97-1.244H7.75Zm0 0V1" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg></button>
+              </div>
+
+               <div class="pointer-coarse:hidden" style="display: block;">
+<button type="submit" class="button"
+  
+  
+  
+  
+  
+  
+  
+  is="custom-button"
+ >Add To Cart</button></div><input type="hidden" name="product-id" value="10143851118903" /><input type="hidden" name="section-id" value="template--28692745060663__best_sellers" /></form></div></div>
+  
+</product-card>
+<style>
+  /* Add to cart btn */
+  .product-card__quick-buy
+  {
+  opacity: 1;
+  position: relative;
+  visibility: visible;
+  top: 0;
+  right: 0!important;
+  }
+  .product-card__info
+  {
+  align-content: space-between;}
+/* End */</style><product-card handle="endurance_9105_grey"  class="product-card product-card--blends  bg-custom text-custom"style="--background: 255 255 255; --text-color: 26 26 26;"><div class="product-card__badge-list" ><on-sale-badge  discount-mode="saving"  class="badge badge--on-sale">Save ₹ 6,000.00</on-sale-badge></div><div class="product-card__figure">
+      <a href="/products/endurance_9105_grey" data-instant><img src="/cdn/shop/files/0_8e0cfc89-8ec9-4458-9a7f-8a4429a072f7.jpg?v=1748250054&amp;width=1080" alt="Endurance Series Men Analog-Digital Dial Grey Silicone Strap Sports Watch CT_9105" srcset="/cdn/shop/files/0_8e0cfc89-8ec9-4458-9a7f-8a4429a072f7.jpg?v=1748250054&amp;width=200 200w, /cdn/shop/files/0_8e0cfc89-8ec9-4458-9a7f-8a4429a072f7.jpg?v=1748250054&amp;width=300 300w, /cdn/shop/files/0_8e0cfc89-8ec9-4458-9a7f-8a4429a072f7.jpg?v=1748250054&amp;width=400 400w, /cdn/shop/files/0_8e0cfc89-8ec9-4458-9a7f-8a4429a072f7.jpg?v=1748250054&amp;width=500 500w, /cdn/shop/files/0_8e0cfc89-8ec9-4458-9a7f-8a4429a072f7.jpg?v=1748250054&amp;width=600 600w, /cdn/shop/files/0_8e0cfc89-8ec9-4458-9a7f-8a4429a072f7.jpg?v=1748250054&amp;width=700 700w, /cdn/shop/files/0_8e0cfc89-8ec9-4458-9a7f-8a4429a072f7.jpg?v=1748250054&amp;width=800 800w, /cdn/shop/files/0_8e0cfc89-8ec9-4458-9a7f-8a4429a072f7.jpg?v=1748250054&amp;width=1000 1000w" width="1080" height="1080" loading="lazy" sizes="(max-width: 699px) 74vw, (max-width: 999px) 38vw, calc(min(100vw - 96px, 1600px) / 4 - (24px / 4 * 3))" class="product-card__image product-card__image--primary  aspect-natural"></a>
+
+      
+    </div><div class="product-card__info "><div class="v-stack gap-0.5 w-full "><span class="product-card__title"><a href="/products/endurance_9105_grey" class="bold" data-instant>Endurance Series Men Analog-Digital Dial Grey Silicone Strap Sports Watch CT_9105</a></span><price-list  class="price-list  " ><sale-price class="text-on-sale">
+        <span class="sr-only">Sale price</span>₹ 999.00</sale-price>
+
+      <compare-at-price class="text-subdued line-through">
+        <span class="sr-only">Regular price</span>₹ 6,999.00</compare-at-price></price-list></div><div class="product-card__quick-buy"><form method="post" action="/cart/add" id="product_form_9242041418039" accept-charset="UTF-8" class="shopify-product-form" enctype="multipart/form-data" is="product-form"><input type="hidden" name="form_type" value="product" /><input type="hidden" name="utf8" value="✓" /><input type="hidden" name="id" value="48155995570487">
+
+              <div class="pointer-fine:hidden store" style="display: none;">
+                <button type="submit" is="custom-button" class="product-card__mobile-quick-buy-button" aria-label="Add To Cart"><svg role="presentation" fill="none" stroke-width="2" focusable="false" width="16" height="14" class="icon icon-quick-buy-cart" viewBox="0 0 16 14">
+        <path d="M7.75 4.75H2.283a1 1 0 0 0-.97 1.244l1.574 6.25a1 1 0 0 0 .97.756h7.787a1 1 0 0 0 .97-.756l1.573-6.25a1 1 0 0 0-.97-1.244H7.75Zm0 0V1" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg></button>
+              </div>
+
+               <div class="pointer-coarse:hidden" style="display: block;">
+<button type="submit" class="button"
+  
+  
+  
+  
+  
+  
+  
+  is="custom-button"
+ >Add To Cart</button></div><input type="hidden" name="product-id" value="9242041418039" /><input type="hidden" name="section-id" value="template--28692745060663__best_sellers" /></form></div></div>
+  
+</product-card>
+<style>
+  /* Add to cart btn */
+  .product-card__quick-buy
+  {
+  opacity: 1;
+  position: relative;
+  visibility: visible;
+  top: 0;
+  right: 0!important;
+  }
+  .product-card__info
+  {
+  align-content: space-between;}
+/* End */</style><product-card handle="carlington-edurance-series-digital-analog-watch-9108"  class="product-card product-card--blends  bg-custom text-custom"style="--background: 255 255 255; --text-color: 26 26 26;"><div class="product-card__badge-list" ><on-sale-badge  discount-mode="saving"  class="badge badge--on-sale">Save ₹ 6,000.00</on-sale-badge></div><div class="product-card__figure">
+      <a href="/products/carlington-edurance-series-digital-analog-watch-9108" data-instant><img src="/cdn/shop/files/0_29addd48-226c-497c-a43a-c3788be92e1e.jpg?v=1748248481&amp;width=1080" alt="Endurance Series Men Analog-Digital Dial Teal Silicone Strap Sports Watch CT_9105" srcset="/cdn/shop/files/0_29addd48-226c-497c-a43a-c3788be92e1e.jpg?v=1748248481&amp;width=200 200w, /cdn/shop/files/0_29addd48-226c-497c-a43a-c3788be92e1e.jpg?v=1748248481&amp;width=300 300w, /cdn/shop/files/0_29addd48-226c-497c-a43a-c3788be92e1e.jpg?v=1748248481&amp;width=400 400w, /cdn/shop/files/0_29addd48-226c-497c-a43a-c3788be92e1e.jpg?v=1748248481&amp;width=500 500w, /cdn/shop/files/0_29addd48-226c-497c-a43a-c3788be92e1e.jpg?v=1748248481&amp;width=600 600w, /cdn/shop/files/0_29addd48-226c-497c-a43a-c3788be92e1e.jpg?v=1748248481&amp;width=700 700w, /cdn/shop/files/0_29addd48-226c-497c-a43a-c3788be92e1e.jpg?v=1748248481&amp;width=800 800w, /cdn/shop/files/0_29addd48-226c-497c-a43a-c3788be92e1e.jpg?v=1748248481&amp;width=1000 1000w" width="1080" height="1080" loading="lazy" sizes="(max-width: 699px) 74vw, (max-width: 999px) 38vw, calc(min(100vw - 96px, 1600px) / 4 - (24px / 4 * 3))" class="product-card__image product-card__image--primary  aspect-natural"></a>
+
+      
+    </div><div class="product-card__info "><div class="v-stack gap-0.5 w-full "><span class="product-card__title"><a href="/products/carlington-edurance-series-digital-analog-watch-9108" class="bold" data-instant>Endurance Series Men Analog-Digital Dial Teal Silicone Strap Sports Watch CT_9105</a></span><price-list  class="price-list  " ><sale-price class="text-on-sale">
+        <span class="sr-only">Sale price</span>₹ 999.00</sale-price>
+
+      <compare-at-price class="text-subdued line-through">
+        <span class="sr-only">Regular price</span>₹ 6,999.00</compare-at-price></price-list></div><div class="product-card__quick-buy"><form method="post" action="/cart/add" id="product_form_10189054574903" accept-charset="UTF-8" class="shopify-product-form" enctype="multipart/form-data" is="product-form"><input type="hidden" name="form_type" value="product" /><input type="hidden" name="utf8" value="✓" /><input type="hidden" name="id" value="50652143681847">
+
+              <div class="pointer-fine:hidden store" style="display: none;">
+                <button type="submit" is="custom-button" class="product-card__mobile-quick-buy-button" aria-label="Add To Cart"><svg role="presentation" fill="none" stroke-width="2" focusable="false" width="16" height="14" class="icon icon-quick-buy-cart" viewBox="0 0 16 14">
+        <path d="M7.75 4.75H2.283a1 1 0 0 0-.97 1.244l1.574 6.25a1 1 0 0 0 .97.756h7.787a1 1 0 0 0 .97-.756l1.573-6.25a1 1 0 0 0-.97-1.244H7.75Zm0 0V1" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg></button>
+              </div>
+
+               <div class="pointer-coarse:hidden" style="display: block;">
+<button type="submit" class="button"
+  
+  
+  
+  
+  
+  
+  
+  is="custom-button"
+ >Add To Cart</button></div><input type="hidden" name="product-id" value="10189054574903" /><input type="hidden" name="section-id" value="template--28692745060663__best_sellers" /></form></div></div>
+  
+</product-card>
+<style>
+  /* Add to cart btn */
+  .product-card__quick-buy
+  {
+  opacity: 1;
+  position: relative;
+  visibility: visible;
+  top: 0;
+  right: 0!important;
+  }
+  .product-card__info
+  {
+  align-content: space-between;}
+/* End */</style></product-list>
+        </reveal-items>
+      </scroll-carousel><div class="scrollbar peer-not-scrollable:hidden">
+  <scroll-progress observes="scroll-area-template--28692745060663__best_sellers" class="scrollbar__progress" style="--scroll-progress: 0.3333333333333333"></scroll-progress><div aria-controls="scroll-area-template--28692745060663__best_sellers" class="scrollbar__buttons">
+      <button is="prev-button" class="circle-button ring group" aria-controls="scroll-area-template--28692745060663__best_sellers" disabled>
+        <span class="sr-only">Previous</span>
+        <span class="animated-arrow animated-arrow--reverse"></span>
+      </button>
+
+      <button is="next-button" class="circle-button ring group" aria-controls="scroll-area-template--28692745060663__best_sellers">
+        <span class="sr-only">Next</span>
+        <span class="animated-arrow"></span>
+      </button>
+    </div></div></div>
+  </div>
+</div>
+
+
+</section><div id="shopify-section-template--28692745060663__cd_trust" class="shopify-section shopify-section--cd-trust-badges"><style>
+  #shopify-section-template--28692745060663__cd_trust { width: 100%; }
+  #shopify-section-template--28692745060663__cd_trust .cd-trust {
+    width: 100%;
+    box-sizing: border-box;
+    margin-block: 40px 56px;
+    padding-block: 44px;
+    background: #13284a;
+  }
+  #shopify-section-template--28692745060663__cd_trust .cd-trust__inner {
+    width: 100%;
+    max-width: 1400px;
+    box-sizing: border-box;
+    margin-inline: auto;
+    padding-inline: var(--container-gutter, 20px);
+  }
+  #shopify-section-template--28692745060663__cd_trust .cd-trust__heading {
+    margin: 0 0 28px;
+    text-align: center;
+    color: #ffffff;
+  }
+  #shopify-section-template--28692745060663__cd_trust .cd-trust__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 32px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  @media screen and (min-width: 750px) {
+    #shopify-section-template--28692745060663__cd_trust .cd-trust__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  #shopify-section-template--28692745060663__cd_trust .cd-trust__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    padding-inline: 16px;
+    text-align: center;
+  }
+  /* thin dividers between badges */
+  #shopify-section-template--28692745060663__cd_trust .cd-trust__item + .cd-trust__item { border-left: 1px solid #243656; }
+  @media screen and (max-width: 749px) {
+    #shopify-section-template--28692745060663__cd_trust .cd-trust__item + .cd-trust__item { border-left: 0; }
+    #shopify-section-template--28692745060663__cd_trust .cd-trust__item:nth-child(even) { border-left: 1px solid #243656; }
+    #shopify-section-template--28692745060663__cd_trust .cd-trust__item:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  }
+  @media screen and (min-width: 750px) {
+    #shopify-section-template--28692745060663__cd_trust .cd-trust__item:nth-child(3n + 1) { border-left: 0; }
+  }
+  #shopify-section-template--28692745060663__cd_trust .cd-trust__icon {
+    display: grid;
+    place-items: center;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: #ffd75e;
+    color: #0f1d33;
+    box-shadow: 0 0 0 6px rgba(255, 215, 94, 0.16);
+    transition: transform 240ms ease;
+  }
+  #shopify-section-template--28692745060663__cd_trust .cd-trust__icon svg { width: 28px; height: 28px; }
+  @media (hover: hover) {
+    #shopify-section-template--28692745060663__cd_trust .cd-trust__item:hover .cd-trust__icon { transform: translateY(-3px) scale(1.05); }
+  }
+  #shopify-section-template--28692745060663__cd_trust .cd-trust__title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: 0.01em;
+    color: #ffffff;
+  }
+  #shopify-section-template--28692745060663__cd_trust .cd-trust__text {
+    margin: 6px 0 0;
+    font-size: 15px;
+    line-height: 1.45;
+    color: #a9b6cf;
+  }
+  @media screen and (max-width: 749px) {
+    #shopify-section-template--28692745060663__cd_trust .cd-trust__item { gap: 10px; padding-inline: 10px; }
+    #shopify-section-template--28692745060663__cd_trust .cd-trust__icon { width: 50px; height: 50px; box-shadow: 0 0 0 5px rgba(255, 215, 94, 0.16); }
+    #shopify-section-template--28692745060663__cd_trust .cd-trust__icon svg { width: 24px; height: 24px; }
+    #shopify-section-template--28692745060663__cd_trust .cd-trust__title { font-size: 15px; }
+    #shopify-section-template--28692745060663__cd_trust .cd-trust__text { font-size: 12.5px; }
+  }
+  #shopify-section-template--28692745060663__cd_trust .cd-trust__item--link { position: relative; }
+  #shopify-section-template--28692745060663__cd_trust .cd-trust__link { position: absolute; inset: 0; z-index: 1; }
+  #shopify-section-template--28692745060663__cd_trust .cd-trust__cta { margin: 8px 0 0; font-size: 13px; font-weight: 700; letter-spacing: 0.02em; color: #ffd75e; }
+  #shopify-section-template--28692745060663__cd_trust .cd-trust__item--link:hover .cd-trust__cta { text-decoration: underline; text-underline-offset: 3px; }
+  #shopify-section-template--28692745060663__cd_trust .cd-trust__item--link:hover .cd-trust__title { text-decoration: underline; text-underline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) {
+    #shopify-section-template--28692745060663__cd_trust .cd-trust__icon { transition: none; }
+  }
+</style><style>
+  #shopify-section-template--28692745060663__cd_trust .cd-trust--promise { padding-block: 0; background: transparent; }
+  #shopify-section-template--28692745060663__cd_trust .cd-trust--promise .cd-trust__panel {
+    background: #13284a;
+    border-radius: 20px;
+    padding: 44px 40px;
+  }
+  #shopify-section-template--28692745060663__cd_trust .cd-trust--promise .cd-trust__heading {
+    margin: 0 0 36px;
+    font-size: 26px;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+  #shopify-section-template--28692745060663__cd_trust .cd-trust--promise .cd-trust__heading::after {
+    content: "";
+    display: block;
+    width: 44px;
+    height: 3px;
+    margin: 12px auto 0;
+    border-radius: 3px;
+    background: #f5c542;
+  }
+  #shopify-section-template--28692745060663__cd_trust .cd-trust--promise .cd-trust__item {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 4px 16px;
+    text-align: start;
+  }
+  #shopify-section-template--28692745060663__cd_trust .cd-trust--promise .cd-trust__icon {
+    flex: none;
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    box-shadow: inset 0 0 0 1.5px #f5c542;
+  }
+  #shopify-section-template--28692745060663__cd_trust .cd-trust--promise .cd-trust__icon svg { width: 26px; height: 26px; }
+  #shopify-section-template--28692745060663__cd_trust .cd-trust--promise .cd-trust__title { font-size: 17px; }
+  #shopify-section-template--28692745060663__cd_trust .cd-trust--promise .cd-trust__text { margin-top: 4px; font-size: 14px; }
+
+  /* tablet: stack icon above text so four columns still fit */
+  @media screen and (min-width: 750px) and (max-width: 1099px) {
+    #shopify-section-template--28692745060663__cd_trust .cd-trust--promise .cd-trust__item { flex-direction: column; text-align: center; gap: 12px; padding-inline: 12px; }
+  }
+
+  /* mobile: 2-column tiles */
+  @media screen and (max-width: 749px) {
+    #shopify-section-template--28692745060663__cd_trust .cd-trust--promise .cd-trust__panel { padding: 28px 14px; border-radius: 16px; }
+    #shopify-section-template--28692745060663__cd_trust .cd-trust--promise .cd-trust__heading { font-size: 21px; margin-bottom: 22px; }
+    #shopify-section-template--28692745060663__cd_trust .cd-trust--promise .cd-trust__grid { gap: 10px; row-gap: 10px; }
+    #shopify-section-template--28692745060663__cd_trust .cd-trust--promise .cd-trust__item,
+    #shopify-section-template--28692745060663__cd_trust .cd-trust--promise .cd-trust__item:nth-child(even) {
+      flex-direction: column;
+      text-align: center;
+      gap: 10px;
+      padding: 18px 10px;
+      border: 1px solid #243656;
+      border-radius: 14px;
+      background: rgba(36, 54, 86, 0.35);
+    }
+    #shopify-section-template--28692745060663__cd_trust .cd-trust--promise .cd-trust__icon { width: 48px; height: 48px; border-radius: 14px; box-shadow: inset 0 0 0 1.5px #f5c542; }
+    #shopify-section-template--28692745060663__cd_trust .cd-trust--promise .cd-trust__icon svg { width: 22px; height: 22px; }
+    #shopify-section-template--28692745060663__cd_trust .cd-trust--promise .cd-trust__title { font-size: 14.5px; }
+    #shopify-section-template--28692745060663__cd_trust .cd-trust--promise .cd-trust__text { font-size: 12.5px; }
+  }
+  /* --- eye-catching panel + icons --- */
+  #shopify-section-template--28692745060663__cd_trust .cd-trust--promise .cd-trust__panel {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background: linear-gradient(135deg, #13284a 0%, #060b16 100%);
+  }
+  #shopify-section-template--28692745060663__cd_trust .cd-trust--promise .cd-trust__panel::before {
+    content: "";
+    position: absolute;
+    inset: -40% -10% auto auto;
+    width: 60%;
+    aspect-ratio: 1;
+    z-index: -1;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(245, 197, 66, 0.22) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  #shopify-section-template--28692745060663__cd_trust .cd-trust--promise .cd-trust__icon {
+    position: relative;
+    overflow: hidden;
+    width: 64px;
+    height: 64px;
+    border-radius: 20px;
+    background: linear-gradient(145deg, #ffd75e 0%, #f29d00 100%);
+    box-shadow: 0 12px 26px -10px rgba(255, 215, 94, 0.75);
+    outline: 1.5px solid #f5c542;
+    outline-offset: 4px;
+    transition: transform 260ms ease, box-shadow 260ms ease;
+  }
+  #shopify-section-template--28692745060663__cd_trust .cd-trust--promise .cd-trust__icon svg { width: 30px; height: 30px; stroke-width: 2; }
+  #shopify-section-template--28692745060663__cd_trust .cd-trust--promise .cd-trust__icon .acc { stroke: #1d4ed8; }
+  #shopify-section-template--28692745060663__cd_trust .cd-trust--promise .cd-trust__icon::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.45) 50%, transparent 70%);
+    transform: translateX(-130%);
+    transition: transform 700ms ease;
+    pointer-events: none;
+  }
+  @media (hover: hover) {
+    #shopify-section-template--28692745060663__cd_trust .cd-trust--promise .cd-trust__item:hover .cd-trust__icon {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 30px -10px rgba(255, 215, 94, 0.85);
+    }
+    #shopify-section-template--28692745060663__cd_trust .cd-trust--promise .cd-trust__item:hover .cd-trust__icon::after { transform: translateX(130%); }
+  }
+  #shopify-section-template--28692745060663__cd_trust .cd-trust--promise .cd-trust__item { gap: 20px; }
+  #shopify-section-template--28692745060663__cd_trust .cd-trust--promise .cd-trust__title { font-size: 17px; letter-spacing: 0; }
+  @media screen and (max-width: 749px) {
+    #shopify-section-template--28692745060663__cd_trust .cd-trust--promise .cd-trust__item,
+    #shopify-section-template--28692745060663__cd_trust .cd-trust--promise .cd-trust__item:nth-child(even) { gap: 14px; padding: 20px 10px 18px; }
+    #shopify-section-template--28692745060663__cd_trust .cd-trust--promise .cd-trust__icon { width: 54px; height: 54px; border-radius: 17px; outline-offset: 3px; }
+    #shopify-section-template--28692745060663__cd_trust .cd-trust--promise .cd-trust__icon svg { width: 26px; height: 26px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #shopify-section-template--28692745060663__cd_trust .cd-trust--promise .cd-trust__icon,
+    #shopify-section-template--28692745060663__cd_trust .cd-trust--promise .cd-trust__icon::after { transition: none; }
+  }
+  /* --- mobile: stacked list rows (icon left, text right, hairline dividers) --- */
+  @media screen and (max-width: 749px) {
+    #shopify-section-template--28692745060663__cd_trust .cd-trust--promise.cd-trust--m-list .cd-trust__panel { padding: 30px 20px 12px; border-radius: 18px; }
+    #shopify-section-template--28692745060663__cd_trust .cd-trust--promise.cd-trust--m-list .cd-trust__heading { font-size: 22px; margin-bottom: 14px; }
+    #shopify-section-template--28692745060663__cd_trust .cd-trust--promise.cd-trust--m-list .cd-trust__grid { grid-template-columns: 1fr; gap: 0; row-gap: 0; }
+    #shopify-section-template--28692745060663__cd_trust .cd-trust--promise.cd-trust--m-list .cd-trust__item,
+    #shopify-section-template--28692745060663__cd_trust .cd-trust--promise.cd-trust--m-list .cd-trust__item:nth-child(even) {
+      flex-direction: row;
+      align-items: center;
+      justify-content: flex-start;
+      text-align: start;
+      gap: 16px;
+      padding: 16px 4px;
+      border: 0;
+      border-top: 1px solid #243656;
+      border-radius: 0;
+      background: none;
+    }
+    #shopify-section-template--28692745060663__cd_trust .cd-trust--promise.cd-trust--m-list .cd-trust__item:first-child { border-top: 0; }
+    #shopify-section-template--28692745060663__cd_trust .cd-trust--promise.cd-trust--m-list .cd-trust__icon { width: 52px; height: 52px; border-radius: 16px; outline-offset: 3px; }
+    #shopify-section-template--28692745060663__cd_trust .cd-trust--promise.cd-trust--m-list .cd-trust__icon svg { width: 24px; height: 24px; }
+    #shopify-section-template--28692745060663__cd_trust .cd-trust--promise.cd-trust--m-list .cd-trust__title { font-size: 16px; line-height: 1.25; }
+    #shopify-section-template--28692745060663__cd_trust .cd-trust--promise.cd-trust--m-list .cd-trust__text { font-size: 13.5px; line-height: 1.4; margin-top: 3px; }
+  }
+  /* --- mobile: swipeable cards with dots --- */
+  #shopify-section-template--28692745060663__cd_trust .cd-trust__dots { display: none; }
+  @media screen and (max-width: 749px) {
+    #shopify-section-template--28692745060663__cd_trust .cd-trust--promise.cd-trust--m-cards .cd-trust__panel { padding: 30px 0 20px; border-radius: 18px; }
+    #shopify-section-template--28692745060663__cd_trust .cd-trust--promise.cd-trust--m-cards .cd-trust__heading { font-size: 22px; margin-bottom: 20px; padding-inline: 20px; }
+    #shopify-section-template--28692745060663__cd_trust .cd-trust--promise.cd-trust--m-cards .cd-trust__grid {
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: 72%;
+      gap: 12px;
+      row-gap: 0;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: 20px;
+      padding: 4px 20px 6px;
+      scrollbar-width: none;
+    }
+    #shopify-section-template--28692745060663__cd_trust .cd-trust--promise.cd-trust--m-cards .cd-trust__grid::-webkit-scrollbar { display: none; }
+    #shopify-section-template--28692745060663__cd_trust .cd-trust--promise.cd-trust--m-cards .cd-trust__item,
+    #shopify-section-template--28692745060663__cd_trust .cd-trust--promise.cd-trust--m-cards .cd-trust__item:nth-child(even) {
+      scroll-snap-align: start;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: flex-start;
+      text-align: start;
+      gap: 18px;
+      min-height: 168px;
+      padding: 22px 20px 20px;
+      border: 1px solid #243656;
+      border-radius: 18px;
+      background: rgba(36, 54, 86, 0.4);
+      box-shadow: 0 14px 30px -18px rgba(255, 215, 94, 0.6);
+    }
+    #shopify-section-template--28692745060663__cd_trust .cd-trust--promise.cd-trust--m-cards .cd-trust__item:last-child:nth-child(odd) { grid-column: auto; }
+    #shopify-section-template--28692745060663__cd_trust .cd-trust--promise.cd-trust--m-cards .cd-trust__icon { width: 58px; height: 58px; border-radius: 18px; outline-offset: 4px; margin-inline-start: 4px; margin-block-start: 4px; }
+    #shopify-section-template--28692745060663__cd_trust .cd-trust--promise.cd-trust--m-cards .cd-trust__icon svg { width: 27px; height: 27px; }
+    #shopify-section-template--28692745060663__cd_trust .cd-trust--promise.cd-trust--m-cards .cd-trust__title { font-size: 18px; line-height: 1.2; }
+    #shopify-section-template--28692745060663__cd_trust .cd-trust--promise.cd-trust--m-cards .cd-trust__text { font-size: 14px; line-height: 1.4; margin-top: 6px; }
+    #shopify-section-template--28692745060663__cd_trust .cd-trust--promise.cd-trust--m-cards .cd-trust__dots {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 16px;
+    }
+    #shopify-section-template--28692745060663__cd_trust .cd-trust__dots span {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #243656;
+      transition: width 220ms ease, background-color 220ms ease;
+    }
+    #shopify-section-template--28692745060663__cd_trust .cd-trust__dots span.is-active { width: 22px; background: #f5c542; }
+  }
+  @media screen and (max-width: 749px) {
+    #shopify-section-template--28692745060663__cd_trust .cd-trust--m-cards,
+    #shopify-section-template--28692745060663__cd_trust .cd-trust--m-cards .cd-trust__inner,
+    #shopify-section-template--28692745060663__cd_trust .cd-trust--m-cards .cd-trust__panel {
+      min-width: 0;
+      max-width: 100vw;
+    }
+    #shopify-section-template--28692745060663__cd_trust .cd-trust--m-cards { overflow-x: clip; }
+    #shopify-section-template--28692745060663__cd_trust .cd-trust--promise.cd-trust--m-cards .cd-trust__grid { width: 100%; min-width: 0; max-width: 100%; box-sizing: border-box; }
+    #shopify-section-template--28692745060663__cd_trust .cd-trust--promise.cd-trust--m-cards .cd-trust__panel { width: 100%; box-sizing: border-box; }
+  }
+  /* --- mobile: auto-scrolling pill strip --- */
+  #shopify-section-template--28692745060663__cd_trust .cd-trust__item--clone { display: none; }
+  @keyframes cd-trust-marquee-template--28692745060663__cd_trust { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @media screen and (max-width: 749px) {
+    #shopify-section-template--28692745060663__cd_trust .cd-trust--m-ticker,
+    #shopify-section-template--28692745060663__cd_trust .cd-trust--m-ticker .cd-trust__inner,
+    #shopify-section-template--28692745060663__cd_trust .cd-trust--m-ticker .cd-trust__panel { min-width: 0; max-width: 100vw; }
+    #shopify-section-template--28692745060663__cd_trust .cd-trust--m-ticker { overflow-x: clip; }
+    #shopify-section-template--28692745060663__cd_trust .cd-trust--promise.cd-trust--m-ticker .cd-trust__panel { width: 100%; box-sizing: border-box; padding: 24px 0 22px; border-radius: 18px; }
+    #shopify-section-template--28692745060663__cd_trust .cd-trust--promise.cd-trust--m-ticker .cd-trust__heading { font-size: 20px; margin-bottom: 18px; padding-inline: 20px; }
+    #shopify-section-template--28692745060663__cd_trust .cd-trust--promise.cd-trust--m-ticker .cd-trust__grid {
+      display: flex;
+      width: max-content;
+      gap: 0;
+      padding: 4px 0;
+      animation: cd-trust-marquee-template--28692745060663__cd_trust 22s linear infinite;
+    }
+    #shopify-section-template--28692745060663__cd_trust .cd-trust--promise.cd-trust--m-ticker .cd-trust__grid:active { animation-play-state: paused; }
+    #shopify-section-template--28692745060663__cd_trust .cd-trust--promise.cd-trust--m-ticker .cd-trust__item,
+    #shopify-section-template--28692745060663__cd_trust .cd-trust--promise.cd-trust--m-ticker .cd-trust__item--clone,
+    #shopify-section-template--28692745060663__cd_trust .cd-trust--promise.cd-trust--m-ticker .cd-trust__item:nth-child(even) {
+      display: flex;
+      flex: none;
+      flex-direction: row;
+      align-items: center;
+      justify-content: flex-start;
+      text-align: start;
+      gap: 10px;
+      min-height: 0;
+      margin-inline-end: 10px;
+      padding: 7px 18px 7px 7px;
+      border: 1px solid #243656;
+      border-radius: 999px;
+      background: rgba(36, 54, 86, 0.4);
+      box-shadow: none;
+    }
+    #shopify-section-template--28692745060663__cd_trust .cd-trust--promise.cd-trust--m-ticker .cd-trust__icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      outline-width: 1px;
+      outline-offset: 2px;
+      margin: 3px;
+      box-shadow: 0 6px 14px -6px rgba(255, 215, 94, 0.7);
+    }
+    #shopify-section-template--28692745060663__cd_trust .cd-trust--promise.cd-trust--m-ticker .cd-trust__icon svg { width: 19px; height: 19px; }
+    #shopify-section-template--28692745060663__cd_trust .cd-trust--promise.cd-trust--m-ticker .cd-trust__title { font-size: 14.5px; white-space: nowrap; }
+    #shopify-section-template--28692745060663__cd_trust .cd-trust--promise.cd-trust--m-ticker .cd-trust__text,
+    #shopify-section-template--28692745060663__cd_trust .cd-trust--promise.cd-trust--m-ticker .cd-trust__cta { display: none; }
+  }
+  @media screen and (max-width: 749px) and (prefers-reduced-motion: reduce) {
+    #shopify-section-template--28692745060663__cd_trust .cd-trust--promise.cd-trust--m-ticker .cd-trust__grid { animation: none; width: auto; overflow-x: auto; padding-inline: 20px; scrollbar-width: none; }
+    #shopify-section-template--28692745060663__cd_trust .cd-trust--promise.cd-trust--m-ticker .cd-trust__item--clone { display: none; }
+  }
+</style><div class="cd-trust cd-trust--promise cd-trust--m-list">
+  <div class="cd-trust__inner"><div class="cd-trust__panel"><h2 class="cd-trust__heading h4">The Carlington Promise</h2><ul class="cd-trust__grid" role="list"><li class="cd-trust__item" ><span class="cd-trust__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 9h11a5 5 0 0 1 0 10H8"/><path class="acc" d="M8 5 4 9l4 4"/></svg></span>
+          <div><p class="cd-trust__title">Easy Exchange</p><p class="cd-trust__text">Hassle Free Exchanges for any Manufacturing Defect</p></div>
+        </li><li class="cd-trust__item" ><span class="cd-trust__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3.5" y="13.5" width="4" height="6" rx="1.5"/><rect x="16.5" y="13.5" width="4" height="6" rx="1.5"/><path d="M18.5 19.5c0 1.2-1.5 2-4 2h-1.5"/></svg></span>
+          <div><p class="cd-trust__title">Customer Service</p><p class="cd-trust__text">Dedicated Customer Care When You Need Us</p></div>
+        </li><li class="cd-trust__item" ><span class="cd-trust__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><circle cx="12" cy="15.5" r="1.3"/></svg></span>
+          <div><p class="cd-trust__title">Secure Payments</p><p class="cd-trust__text">100% Safe &amp; Protected Checkout</p></div>
+        </li></ul></div></div>
+</div>
+</div>
+<!-- BEGIN sections: footer-group -->
+<section id="shopify-section-sections--28692626374967__text-with-icons" class="shopify-section shopify-section-group-footer-group shopify-section--text-with-icons">
+</section><footer id="shopify-section-sections--28692626374967__footer" class="shopify-section shopify-section-group-footer-group shopify-section--footer"><style>
+  @media screen and (min-width: 1000px) {
+    #shopify-section-sections--28692626374967__footer {--footer-block-list-gap: var(--spacing-10);--footer-block-list-justify-content: space-between;
+    }
+  }
+</style><div class="footer">
+  <div class="container">
+    <div class="footer__wrapper"><div class="footer__block-list empty:hidden"><div class="footer__block footer__block--newsletter" ><div class="v-stack gap-6"><p class="h3">Sign up for new stories and personal offers</p><form method="post" action="/contact#footer-newsletter" id="footer-newsletter" accept-charset="UTF-8" class="footer__newsletter-form form"><input type="hidden" name="form_type" value="customer" /><input type="hidden" name="utf8" value="✓" /><input type="hidden" name="contact[tags]" value="newsletter"><div class="form-control" ><input id="input-sections--28692626374967__footer--contactemail" class="input is-floating" type="email" dir="ltr" name="contact[email]" placeholder=" " 
+  
+  
+  
+  
+  autocomplete="email"
+  
+  enterkeyhint="send"
+  required
+><label for="input-sections--28692626374967__footer--contactemail" class="floating-label">E-mail</label><div class="self-submit-button">
+      <button type="submit" class="circle-chevron hover:colors">
+        <span class="sr-only">Subscribe</span><svg role="presentation" focusable="false" width="5" height="8" class="icon icon-chevron-right-small reverse-icon" viewBox="0 0 5 8">
+        <path d="m.75 7 3-3-3-3" fill="none" stroke="currentColor" stroke-width="1.5"></path>
+      </svg></button>
+    </div></div></form></div>
+                </div><div class="footer__block footer__block--menu" ><ul class="v-stack gap-3" role="list"><li>
+                          <a href="/pages/our-story" class="inline-block link-faded break-all">Our Story</a>
+                        </li><li>
+                          <a href="/pages/mission-vision-purpose" class="inline-block link-faded break-all">Mission | Vision | Purpose</a>
+                        </li><li>
+                          <a href="/pages/our-values" class="inline-block link-faded break-all">Our Values</a>
+                        </li><li>
+                          <a href="/pages/sustainability" class="inline-block link-faded break-all">Sustainability</a>
+                        </li></ul>
+                  </div><div class="footer__block footer__block--menu" ><ul class="v-stack gap-3" role="list"><li>
+                          <a href="/policies/refund-policy" class="inline-block link-faded break-all">Cancellation</a>
+                        </li><li>
+                          <a href="/policies/shipping-policy" class="inline-block link-faded break-all">Shipping Policy</a>
+                        </li><li>
+                          <a href="/policies/privacy-policy" class="inline-block link-faded break-all">Privacy Policy</a>
+                        </li><li>
+                          <a href="/policies/terms-of-service" class="inline-block link-faded break-all">Terms of Service</a>
+                        </li><li>
+                          <a href="https://carlington-india.myshopify.com/apps/return_prime" class="inline-block link-faded break-all">Exchanges</a>
+                        </li></ul>
+                  </div><div class="footer__block footer__block--menu" ><ul class="v-stack gap-3" role="list"><li>
+                          <a href="/pages/how-to-adjust-your-mesh-strap" class="inline-block link-faded break-all">Adjust Your Mesh Strap</a>
+                        </li><li>
+                          <a href="/pages/user-manuals" class="inline-block link-faded break-all">User Manuals</a>
+                        </li><li>
+                          <a href="/pages/faq-support" class="inline-block link-faded break-all">FAQ & Support</a>
+                        </li><li>
+                          <a href="/policies/contact-information" class="inline-block link-faded break-all">Contact us</a>
+                        </li></ul>
+                  </div><div class="footer__block footer__block--text" ><div class="prose text-subdued"><p><strong>Corporate Headquarter:</strong><br/>Carlington India<br/>CWC Sales Private Limited<br/>Unit G1/G2/G3, 127A Narkeldanga Main Road<br/>Kolkata, India | Pincode-700054</p></div></div></div><div class="footer__aside empty:hidden"><div class="footer__aside-bottom"><p class="footer__copyright text-sm text-subdued">© 2026, Carlington India. <a target="_blank" rel="nofollow" href="https://www.shopify.com?utm_campaign=poweredby&amp;utm_medium=shopify&amp;utm_source=onlinestore">Powered by Shopify</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</footer>
+<!-- END sections: footer-group --></main>
+  
+
+ <!-- Begin Shopify–payment-cart JavaScript -->
+
+<script type="text/javascript">
+    var mid = '9508';
+</script>
+
+
+<!-- End Shopify-payment JavaScript -->
+<div id="shopify-block-AZTA0UUdWeWUzNG9jV__1219337400145039034" class="shopify-block shopify-app-block"><script>
+window.onCheckoutClick = window.onCheckoutClick || function(btn) {
+  window.location.href = '/cart';
+};
+window.addEventListener('DOMContentLoaded', function() {
+  document.querySelectorAll('.gokwik-checkout button, #gokwik-buy-now').forEach(function(b) {
+    b.disabled = false;
+    b.classList.remove('disabled');
+  });
+});
+document.addEventListener('cart:change', function() {
+  setTimeout(function() {
+    document.querySelectorAll('.gokwik-checkout button, #gokwik-buy-now').forEach(function(b) {
+      b.disabled = false;
+      b.classList.remove('disabled');
+    });
+  }, 50);
+});
+</script>
+
+</div>
+</body>
+</html>
